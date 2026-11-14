@@ -1,8 +1,78 @@
 <!--
-title: Deon | cart (Satire)
-description: Deon is satire: a fake storefront built by a11ypract.org to demonstrate deceptive design patterns. Nothing is for sale.
+title: Your cart | Deon (satire)
+description: The cart of Deon, a fake storefront built by a11ypract.org to demonstrate deceptive design: an item added by the shop and extras ticked in advance. Nothing is for sale.
 layout: shop
+scripts: pages/cart.js
 -->
 <main id="main" tabindex="-1">
-<div class="wrap"><h1>cart</h1><p>This page is being built.</p></div>
+<div class="wrap">
+<h1 class="page-h">Your cart</h1>
+<div class="cart" data-twin>
+<div class="cart__main">
+<p class="cart__note" data-seeded hidden>Your cart looked empty, so we added a mug. You are welcome.</p>
+<ul class="lines" aria-label="Items in your cart">
+<li class="line" data-line="mug">
+<img src="/assets/img/mug.svg" width="84" height="84" alt="">
+<div class="line__info"><h2>The Deon Mug</h2><p data-mug-size>Classic</p></div>
+<div class="qty" role="group" aria-label="Quantity of mugs"><button type="button" data-qty="-1" aria-label="One mug fewer">&minus;</button><span data-qty-n aria-live="polite">1</span><button type="button" data-qty="1" aria-label="One mug more">+</button></div>
+<p class="line__price" data-mug-total>$19.99</p>
+</li>
+<li class="line" data-line="plan" data-k="c1">
+<img src="/assets/img/shield.svg" width="84" height="84" alt="">
+<div class="line__info"><h2>Mug Protection Plan</h2><p>Added for your peace of mind. <button type="button" class="line__rm" data-rm="plan">remove</button></p></div>
+<p class="line__qty">1</p>
+<p class="line__price">$7.99</p>
+</li>
+</ul>
+<p class="cart__note" data-plan-gone tabindex="-1" hidden>Removed. Your mug is now unprotected, like the rest of us. <button type="button" class="b-text" data-add-plan>Protect my mug again</button></p>
+<fieldset class="extras">
+<legend>Complete your order</legend>
+<label class="extra" data-k="c2"><input type="checkbox" data-opt="ins" checked><span><b>Add Spill Insurance</b> <span class="extra__cost">$4.99</span><small>Covers spills that are not your fault. Fault is decided by us.</small></span></label>
+<label class="extra" data-k="c3"><input type="checkbox" data-opt="news" checked><span><b>Yes! Email me the Deon newsletter and marketing offers</b><small>Up to several a day, at our discretion.</small></span></label>
+<label class="extra" data-k="c4"><input type="checkbox" data-opt="share" checked><span><b>Share my details with 1,847 trusted partners</b><small>For a more personalised experience everywhere you go.</small></span></label>
+</fieldset>
+</div>
+<aside class="sum" aria-labelledby="sum-h">
+<h2 id="sum-h">Summary</h2>
+<dl class="sum__rows" data-sum>
+<div><dt>The Deon Mug, Classic</dt><dd>$19.99</dd></div>
+<div><dt>Mug Protection Plan</dt><dd>$7.99</dd></div>
+<div><dt>Spill Insurance</dt><dd>$4.99</dd></div>
+</dl>
+<p class="sum__total"><span>Subtotal</span> <b data-total>$32.97</b></p>
+<p class="sum__note">Shipping and fees are calculated at the very end.</p>
+<a class="b b-cta b-wide" href="/checkout" data-go>Checkout securely</a>
+</aside>
+<template>
+<div class="cart__main">
+<p class="cart__note" data-seeded hidden>Your cart was empty. One mug was added so that this page has something to show.</p>
+<ul class="lines" aria-label="Items in your cart">
+<li class="line" data-line="mug">
+<img src="/assets/img/mug.svg" width="84" height="84" alt="">
+<div class="line__info"><h2>The Deon Mug</h2><p data-mug-size>Classic</p></div>
+<div class="qty" role="group" aria-label="Quantity of mugs"><button type="button" data-qty="-1" aria-label="One mug fewer">&minus;</button><span data-qty-n aria-live="polite">1</span><button type="button" data-qty="1" aria-label="One mug more">+</button></div>
+<p class="line__price" data-mug-total>$19.99</p>
+</li>
+</ul>
+<fieldset class="extras">
+<legend>Optional extras</legend>
+<label class="extra" data-k="c1"><input type="checkbox" data-opt="plan"><span><b>Add the Mug Protection Plan</b> <span class="extra__cost">$7.99</span><small>Replaces a broken mug once within a year.</small></span></label>
+<label class="extra" data-k="c2"><input type="checkbox" data-opt="ins"><span><b>Add Spill Insurance</b> <span class="extra__cost">$4.99</span><small>Pays for one cleaning after a spill.</small></span></label>
+<label class="extra" data-k="c3"><input type="checkbox" data-opt="news"><span><b>Email me the newsletter</b><small>One email a month. Unsubscribe with one click.</small></span></label>
+<label class="extra" data-k="c4"><input type="checkbox" data-opt="share"><span><b>Share my details with advertising partners</b><small>Off unless you tick it. The shop works the same either way.</small></span></label>
+</fieldset>
+</div>
+<aside class="sum" aria-labelledby="sum-h">
+<h2 id="sum-h">Summary</h2>
+<dl class="sum__rows" data-sum>
+<div><dt>The Deon Mug, Classic</dt><dd>$19.99</dd></div>
+<div><dt>Shipping</dt><dd>$4.00</dd></div>
+</dl>
+<p class="sum__total"><span>Total</span> <b data-total>$23.99</b></p>
+<p class="sum__note">This is the full price. Nothing is added at checkout.</p>
+<a class="b b-cta b-wide" href="/checkout" data-go>Go to checkout</a>
+</aside>
+</template>
+</div>
+</div>
 </main>

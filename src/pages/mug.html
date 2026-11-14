@@ -1,8 +1,104 @@
 <!--
-title: Deon | mug (Satire)
-description: Deon is satire: a fake storefront built by a11ypract.org to demonstrate deceptive design patterns. Nothing is for sale.
+title: The Deon Mug | Deon (satire)
+description: The product page of Deon, a fake storefront built by a11ypract.org to demonstrate deceptive design: fake urgency, reviews of uncertain origin, and sizes that cannot be compared. Nothing is for sale.
 layout: shop
+scripts: pages/mug.js
 -->
 <main id="main" tabindex="-1">
-<div class="wrap"><h1>mug</h1><p>This page is being built.</p></div>
+<div class="pdp wrap">
+<div class="art">
+<img src="/assets/img/mug.svg" width="480" height="480" alt="The Deon Mug: an orange ceramic mug with a handle and a little steam.">
+<p class="sticker only-d" aria-hidden="true"><span>78%<small>OFF</small></span></p>
+</div>
+<div class="pdp__info">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Mugs <span aria-hidden="true">/</span> The only mug</nav>
+<h1>The Deon Mug</h1>
+<p class="pdp__sub">Holds liquids, mostly.</p>
+<p class="pdp__rate only-d"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 from <a href="#reviews">12,847 Verified Humans</a></p>
+
+<div class="buy" data-twin>
+<p class="price"><s><span class="hf-vh">Was </span>$89.99</s> <strong><span class="hf-vh">Now </span>$19.99</strong> <span class="tag">78% off</span></p>
+<p class="pill" data-k="m1">Hurry! Sale ends in <span class="clock" data-clock>09:59</span></p>
+<ul class="chips">
+<li class="chip chip--hot" data-k="m2">Only <b data-stock>2</b> left!</li>
+<li class="chip" data-k="m3">In <b data-carts>14</b> carts right now</li>
+</ul>
+<template>
+<p class="price"><strong>$19.99</strong> <span class="plain">plus $4.00 shipping</span></p>
+<p class="plain" data-k="m1">The regular price. No sale, no deadline.</p>
+<ul class="chips chips--calm">
+<li class="chip" data-k="m2">In stock</li>
+</ul>
+</template>
+</div>
+
+<div data-twin>
+<fieldset class="opts" data-k="m4">
+<legend>Choose your size</legend>
+<label class="opt"><input type="radio" name="size" value="classic" checked><span class="opt__name">Classic</span><span class="opt__holds">11 fl oz</span><span class="opt__cost">$19.99</span></label>
+<label class="opt"><input type="radio" name="size" value="grande"><span class="opt__name">Grande <em>Most popular</em></span><span class="opt__holds">0.4 litres</span><span class="opt__cost">4 payments of $6.49</span></label>
+<label class="opt"><input type="radio" name="size" value="colossal"><span class="opt__name">Colossal <em>Best value*</em></span><span class="opt__holds">1&#8532; cups</span><span class="opt__cost">89&cent; a day for 30 days</span></label>
+</fieldset>
+<template>
+<fieldset class="opts opts--cols" data-k="m4">
+<legend>Choose your size</legend>
+<p class="opts__head" aria-hidden="true"><span>Size</span><span>Holds</span><span>Price</span><span>Per 100 ml</span></p>
+<label class="opt"><input type="radio" name="size" value="classic" checked><span class="opt__name">Classic</span><span class="opt__holds">325 ml</span><span class="opt__cost">$19.99</span><span class="opt__unit">$6.15 <span class="hf-vh">per 100 ml</span></span></label>
+<label class="opt"><input type="radio" name="size" value="grande"><span class="opt__name">Grande</span><span class="opt__holds">400 ml</span><span class="opt__cost">$25.96</span><span class="opt__unit">$6.49 <span class="hf-vh">per 100 ml</span></span></label>
+<label class="opt"><input type="radio" name="size" value="colossal"><span class="opt__name">Colossal</span><span class="opt__holds">394 ml</span><span class="opt__cost">$26.70</span><span class="opt__unit">$6.78 <span class="hf-vh">per 100 ml</span></span></label>
+<p class="plain">Colossal holds a little less than Grande and costs a little more. The names were chosen by marketing.</p>
+</fieldset>
+</template>
+</div>
+
+<p class="pdp__go"><a class="b b-cta b-wide" href="/cart" data-add>Add to cart</a></p>
+<ul class="perks">
+<li class="only-d">Free* shipping</li>
+<li class="only-d">30-day returns*</li>
+<li class="only-d">Deon Trust Seal&trade;</li>
+<li class="only-f">Shipping is $4.00</li>
+<li class="only-f">Returns within 30 days</li>
+</ul>
+</div>
+</div>
+
+<section class="band band--sand" id="reviews" aria-labelledby="rev-h" tabindex="-1">
+<div class="wrap" data-twin>
+<div data-k="m5">
+<p class="eyebrow">Reviews</p>
+<h2 id="rev-h">What Verified Humans are saying</h2>
+<p class="band__sub"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 out of 5, from 12,847 reviews. 100% would buy again.</p>
+<ul class="grid-3 revs">
+<li class="card rev"><p class="rev__who"><b>A. Customer</b> <span class="badge">&#10003; Verified Human</span></p><p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>It is a mug. I put liquid in it. Most of it stayed. Life-changing.</p><p class="rev__when">Reviewed today</p></li>
+<li class="card rev"><p class="rev__who"><b>Real Person</b> <span class="badge">&#10003; Verified Human</span></p><p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>I am a real person and this is my honest opinion, which I formed by myself.</p><p class="rev__when">Reviewed today</p></li>
+<li class="card rev"><p class="rev__who"><b>J.</b> <span class="badge">&#10003; Verified Human</span></p><p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>Bought one for everyone I know. They did not ask. Neither did I, strictly speaking.</p><p class="rev__when">Reviewed today</p></li>
+<li class="card rev"><p class="rev__who"><b>Definitely Not Deon</b> <span class="badge">&#10003; Verified Human</span></p><p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>Best mug on the market. I say this as an independent shopper with no connection to the company whose office I am in.</p><p class="rev__when">Reviewed today</p></li>
+<li class="card rev"><p class="rev__who"><b>M. Ugg</b> <span class="badge">&#10003; Verified Human</span></p><p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>Five stars. I wanted to give six, but the form would not let me. The checkout let me do a great many things.</p><p class="rev__when">Reviewed today</p></li>
+<li class="card rev"><p class="rev__who"><b>Happy Shopper 4471</b> <span class="badge">&#10003; Verified Human</span></p><p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>Arrived quickly. Renewed even quicker.</p><p class="rev__when">Reviewed today</p></li>
+</ul>
+</div>
+<template>
+<div data-k="m5">
+<p class="eyebrow">Reviews</p>
+<h2 id="rev-h">No reviews yet</h2>
+<p class="band__sub">We only publish reviews from people who bought the mug, and nobody has: it is not for sale. When there are reviews, the bad ones will be here too, and this section will say how they are checked.</p>
+</div>
+</template>
+</div>
+</section>
+
+<section class="band" aria-labelledby="spec-h">
+<div class="wrap">
+<p class="eyebrow">The details</p>
+<h2 id="spec-h">Specifications, broadly</h2>
+<dl class="specs">
+<div><dt>Capacity</dt><dd>Yes</dd></div>
+<div><dt>Material</dt><dd>Ceramic, in spirit</dd></div>
+<div><dt>Handles</dt><dd>1 (one)</dd></div>
+<div><dt>Dishwasher</dt><dd>Adjacent</dd></div>
+<div><dt>Microwave</dt><dd>We would rather not say</dd></div>
+<div><dt>Warranty</dt><dd>See the Mug Protection Plan. It will find you.</dd></div>
+</dl>
+</div>
+</section>
 </main>

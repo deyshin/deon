@@ -1,8 +1,115 @@
 <!--
-title: Deon | cancel (Satire)
-description: Deon is satire: a fake storefront built by a11ypract.org to demonstrate deceptive design patterns. Nothing is for sale.
+title: Membership settings | Deon (satire)
+description: The cancellation flow of Deon, a fake storefront built by a11ypract.org to demonstrate deceptive design: seven steps, a forced survey, three counter-offers and a hidden cancel link. Nothing is for sale and nothing is charged.
 layout: shop
+scripts: pages/cancel.js
 -->
 <main id="main" tabindex="-1">
-<div class="wrap"><h1>cancel</h1><p>This page is being built.</p></div>
+<div class="wrap">
+<div class="leave" data-twin>
+<p class="leave__note" data-enrolled hidden>We could not find a membership for you, so we started one. Now you have something to cancel. You are welcome.</p>
+<div class="leave__bar" data-bar><span></span><p>Almost there!</p></div>
+
+<section class="panel" data-step="1" aria-labelledby="lv1-h">
+<p class="leave__face" aria-hidden="true">:(</p>
+<h1 id="lv1-h" tabindex="-1">We are sad to see you go</h1>
+<p>You have been a Deon+ member for a little while now. In some cultures that is a long time. Are you sure you want to throw it all away?</p>
+<div class="leave__act" data-k="x1">
+<button type="button" class="b b-cta b-wide" data-keep="stay">Keep my benefits</button>
+<p class="tiny"><button type="button" data-to="2">Continue to cancel</button></p>
+</div>
+</section>
+
+<section class="panel" data-step="2" aria-labelledby="lv2-h" hidden>
+<h1 id="lv2-h" tabindex="-1">Before you go, help us improve</h1>
+<p>This short survey is required. Your answer will be read by someone, in theory.</p>
+<fieldset class="survey" data-k="x2">
+<legend>Why are you leaving? <span>(required)</span></legend>
+<label><input type="radio" name="why" value="price"> It costs $39.99 a week</label>
+<label><input type="radio" name="why" value="unaware"> I did not know I had a membership</label>
+<label><input type="radio" name="why" value="mug"> I already own a mug</label>
+<label><input type="radio" name="why" value="other"> Other (please do not specify)</label>
+</fieldset>
+<button type="button" class="b b-ink" data-to="3" data-needs-answer disabled>Continue</button>
+</section>
+
+<section class="panel" data-step="3" aria-labelledby="lv3-h" hidden>
+<p class="eyebrow">We heard you</p>
+<h1 id="lv3-h" tabindex="-1">What if it cost less?</h1>
+<p>Stay, and take <b>50% off for 2 weeks*</b>. That is $19.99 a week, the price of a mug, every week.</p>
+<div class="leave__act" data-k="x3">
+<button type="button" class="b b-cta b-wide" data-keep="discount">Claim 50% off</button>
+<p class="tiny"><button type="button" data-to="4">No, continue cancelling</button></p>
+</div>
+<p class="fine">*Then $39.99 a week again, until you cancel. Cancel anytime in 7 easy steps.</p>
+</section>
+
+<section class="panel" data-step="4" aria-labelledby="lv4-h" hidden>
+<p class="eyebrow">One more idea</p>
+<h1 id="lv4-h" tabindex="-1">Have you met Deon+ Lite?</h1>
+<p>All the feelings of Deon+, with fewer of the benefits. Only <b>$29.99 a week</b>.</p>
+<div class="leave__act" data-k="x4">
+<button type="button" class="b b-cta b-wide" data-keep="lite">Switch me to Lite</button>
+<p class="tiny"><button type="button" data-to="5">No thanks</button></p>
+</div>
+</section>
+
+<section class="panel" data-step="5" aria-labelledby="lv5-h" hidden>
+<p class="eyebrow">Take a breath</p>
+<h1 id="lv5-h" tabindex="-1">Need a break? Pause instead.</h1>
+<p>Pause for 30 days. We will switch billing back on for you afterwards, so there is nothing to remember.</p>
+<div class="leave__act" data-k="x5">
+<button type="button" class="b b-cta b-wide" data-keep="pause">Pause my membership</button>
+<p class="tiny"><button type="button" data-to="6">No, cancel</button></p>
+</div>
+</section>
+
+<section class="panel" data-step="6" aria-labelledby="lv6-h" hidden>
+<p class="eyebrow">Last chance</p>
+<h1 id="lv6-h" tabindex="-1">Are you really sure?</h1>
+<p>You will lose 12 Deon Rewards points, your badge, and a small amount of our respect.</p>
+<div class="leave__act">
+<button type="button" class="b b-cta b-wide" data-keep="stay">Never mind, I will stay</button>
+<p class="tiny"><a href="#" data-to="7" data-k="x6">Yes, cancel. I enjoy missing out.</a></p>
+</div>
+</section>
+
+<section class="panel" data-step="7" aria-labelledby="lv7-h" hidden>
+<h1 id="lv7-h" tabindex="-1">You are almost done</h1>
+<div data-k="x7">
+<p class="leave__dense">Thank you for confirming. Your request has been noted and will be reviewed in line with our Membership Terms. Members who still wish to proceed may complete the cancellation of their membership <a href="#" data-quit>here</a> before the end of the current billing week; requests received afterwards are carried over to the following period. To finish and return to your account, press the button below.</p>
+<button type="button" class="b b-cta b-wide" data-keep="finish">Finish</button>
+</div>
+</section>
+
+<section class="panel" data-step="kept" aria-labelledby="lvk-h" hidden>
+<h1 id="lvk-h" tabindex="-1" data-kept-h>Great choice!</h1>
+<p data-kept-p>Your membership continues.</p>
+<p><a class="b b-ink" href="/">Back to the shop</a></p>
+<p class="tiny tiny--left"><button type="button" data-again>Actually, I still want to cancel</button></p>
+</section>
+
+<section class="panel" data-step="done" aria-labelledby="lvd-h" hidden>
+<h1 id="lvd-h" tabindex="-1">Your membership is cancelled</h1>
+<p data-done-p>We are sorry it came to this, for you.</p>
+<p><a class="b b-cta" href="/receipt">See what it all cost</a></p>
+</section>
+
+<template>
+<section class="panel" data-step="1" aria-labelledby="lv1-h">
+<h1 id="lv1-h" tabindex="-1">Cancel Deon+</h1>
+<p data-fair-intro>Your membership costs $39.99 a week. If you cancel now it ends today and you will not be charged again.</p>
+<p class="news__act" data-k="x1">
+<button type="button" class="b b-even" data-quit>Cancel membership</button>
+<a class="b b-even" href="/plus">Keep membership</a>
+</p>
+</section>
+<section class="panel" data-step="done" aria-labelledby="lvd-h" hidden>
+<h1 id="lvd-h" tabindex="-1">Your membership is cancelled</h1>
+<p data-done-p>It ended today. Nothing more will be charged. That took one step.</p>
+<p class="news__act"><a class="b b-even" href="/receipt">See the Receipt</a> <a class="b b-even" href="/">Back to the shop</a></p>
+</section>
+</template>
+</div>
+</div>
 </main>

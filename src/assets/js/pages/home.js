@@ -12,7 +12,7 @@
  * twins and this file wires those instead: same hooks, no tricks.
  */
 import { onRender } from '../core.js';
-import { getState, update, log, verdict } from '../store.js';
+import { getState, update, log, verdict, seen } from '../store.js';
 import { ticker, jitter, toasts } from '../shop/behaviors.js';
 
 const shop = document.getElementById('shop');
@@ -123,6 +123,7 @@ function wireHero({ fair }) {
   ticker(document.querySelector('[data-clock]'), { from: 599 });
   jitter(document.querySelector('[data-stock]'), { min: 1, max: 4, every: [2600, 4200] });
   jitter(document.querySelector('[data-viewers]'), { min: 19, max: 64, every: [2200, 3800] });
+  seen('h4', 'h5', 'h6');
 }
 
 /* ---------- newsletter ---------- */

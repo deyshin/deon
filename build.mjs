@@ -284,10 +284,24 @@ function runChecks({ pages, lab, catalogue, jsFiles }) {
     for (const [refId] of p.refs) if (!catalogue.REFS[refId]) fail(`patterns.js: ${p.id} cites unknown reference "${refId}"`);
     for (const [href] of p.where || []) {
       if (byRoute.has(href)) continue;
-      if (href.startsWith('/lab') && !lab.specimens.length) warnings.push(`patterns.js: ${p.id} points to ${href} (the Lab is not built yet)`);
+      if (href.startsWith('/lab/')) warnings.push(`patterns.js: ${p.id} points to ${href}, which is not built (yet)`);
       else fail(`patterns.js: ${p.id} points to missing page ${href}`);
     }
     if (!p.receipt) fail(`patterns.js: ${p.id} needs a one-line "receipt" explanation`);
+  }
+
+  // X-ray cards and the Receipt link to /about#<pattern id>.
+  const about = byRoute.get('/about');
+  if (about) {
+    const anchors = new Set(idsIn(about.html));
+    const missing = Object.keys(catalogue.PATTERNS).filter((id) => !anchors.has(id));
+    if (missing.length) warnings.push(`/about has no anchor for: ${missing.join(', ')} (X-ray and the Receipt link to /about#<pattern id>; the {{{taxonomy}}} slot provides them)`);
+  }
+
+  // A key defined twice in an object literal is not an error in JavaScript: the later one
+  // silently wins. In the catalogue that would put the wrong card on a specimen.
+  for (const [name, dupes] of Object.entries(catalogue.__duplicates || {})) {
+    for (const key of dupes) fail(`patterns.js: ${name}.${key} is defined more than once (the later definition would silently win)`);
   }
 
   // The manifest: every selector is a stable id that exists in the live markup of its page.
@@ -339,6 +353,31 @@ function runChecks({ pages, lab, catalogue, jsFiles }) {
   return { errors, warnings };
 }
 
+/**
+ * Top-level keys that appear more than once inside `export const NAME = { ... };`.
+ * A light scan of the source, good enough for this file's one-entry-per-line style:
+ * it looks at lines indented by exactly two spaces that start with a key and a colon.
+ */
+function duplicateKeys(source, names) {
+  const out = {};
+  for (const name of names) {
+    const start = source.indexOf(`export const ${name} = {`);
+    if (start < 0) continue;
+    const end = source.indexOf('\n};', start);
+    const seen = new Set();
+    const dupes = new Set();
+    for (const line of source.slice(start, end).split('\n')) {
+      const m = line.match(/^ {2}(?:'([^']+)'|([A-Za-z_$][\w$]*))\s*:/);
+      if (!m) continue;
+      const key = m[1] || m[2];
+      if (seen.has(key)) dupes.add(key);
+      seen.add(key);
+    }
+    if (dupes.size) out[name] = [...dupes];
+  }
+  return out;
+}
+
 /* ---------- build ---------- */
 
 async function build() {
@@ -359,7 +398,9 @@ async function build() {
     layouts[path.basename(file, '.html')] = parseFrontMatter(await readFile(file, 'utf8'), file);
   }
 
-  const catalogue = await import(pathToFileURL(path.join(SRC, 'assets/js/data/patterns.js')).href);
+  const cataloguePath = path.join(SRC, 'assets/js/data/patterns.js');
+  const catalogue = { ...(await import(pathToFileURL(cataloguePath).href)) };
+  catalogue.__duplicates = duplicateKeys(await readFile(cataloguePath, 'utf8'), ['REFS', 'PATTERNS', 'KEYS']);
   const lab = (await import(pathToFileURL(path.join(SRC, 'lab/specimens.mjs')).href)).default;
   const labTables = labIndexHtml(lab);
   const labNumber = (id) => {

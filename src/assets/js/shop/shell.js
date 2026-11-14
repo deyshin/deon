@@ -7,6 +7,23 @@
  */
 import { onRender } from '../core.js';
 import { getState, update, log } from '../store.js';
+import { money } from '../model.js';
+
+/** One row of an order summary: <div><dt>name</dt><dd>$0.00</dd></div> */
+export function sumRow(line) {
+  const div = document.createElement('div');
+  const dt = document.createElement('dt');
+  dt.textContent = line.qty > 1 ? `${line.name} \u00d7 ${line.qty}` : line.name;
+  const dd = document.createElement('dd');
+  dd.textContent = money(line.total);
+  div.append(dt, dd);
+  return div;
+}
+
+/** Opened the cart or the checkout with nothing in it: put one mug in, and remember that we did. */
+export function seedCart() {
+  if (getState().cart.qty < 1) update((s) => { s.cart.qty = 1; s.cart.seeded = true; });
+}
 
 /* ---------- cart counter ---------- */
 

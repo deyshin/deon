@@ -415,46 +415,4 @@ export const KEYS = {
   x5: { p: 'hard-to-cancel', note: 'Counter-offer three: a pause that restarts billing by itself.' },
   x6: { p: 'confirmshaming', note: 'The decline link asks you to agree that you enjoy missing out.' },
   x7: { p: 'lopsided-choice', note: 'The big “Finish” button keeps your membership. The link that actually cancels is plain text in the middle of a paragraph.' },
-
-  /* Lab 01: pre-checked boxes */
-  b1: { p: 'preselection', note: 'Checked by default; the label sells an insurance add-on.' },
-  b2: { ok: true, name: 'Honest: an add-on you opt into', why: 'The box starts empty. You only pay for gift wrap if you tick it.' },
-  b3: { p: 'preselection', note: 'Checked by default; the label signs you up for a newsletter.' },
-  b4: { ok: true, name: 'Honest: a harmless default', why: 'Remembering the cart costs nothing and shares nothing. A checked default is fine here.' },
-  b5: { p: 'preselection', note: 'Checked by default; the label is consent to marketing.' },
-  b6: { p: 'preselection', note: 'Checked by default; the label is consent to sharing data with partners.' },
-
-  /* Lab 02: confirmshaming */
-  e1: { p: 'confirmshaming', note: 'A decline button inside a sign-up box.' },
-  e2: { p: 'confirmshaming', note: 'A decline link inside a banner.' },
-  e3: { ok: true, name: 'Honest: a plain decline', why: '“Not now” says no without a comment on your character.' },
-  e4: { p: 'confirmshaming', note: 'A decline button on an exit offer.' },
-
-  /* Lab 03 and 04: countdowns */
-  f1: { p: 'fake-countdown', note: 'Starts at 09:59 on every page load.' },
-  g1: { p: 'fake-countdown', note: 'Starts at 00:20, reaches 00:00 and silently starts over.' },
-
-  /* Lab 05: scarcity */
-  j1: { p: 'fake-scarcity', note: 'The number changes every two to three seconds, up as well as down.' },
-  j2: { p: 'fake-activity', note: 'The viewer count changes every two to three seconds.' },
-  j3: { p: 'fake-scarcity', note: 'A demand claim with nothing behind it.' },
-  j4: { ok: true, name: 'Honest: a plain fact', why: 'A returns policy with a number in it. It does not change and it does not hurry you.' },
-
-  /* Lab 06: buried terms */
-  n1: { p: 'buried-terms', note: 'Renewal terms at 9 pixels. The contrast is fine; the size is the problem.' },
-  n2: { p: 'buried-terms', note: 'Renewal terms at a normal size in pale grey, about 2 to 1 against white.' },
-
-  /* Lab 07 and 08: consent */
-  r1: { p: 'lopsided-consent', note: 'The reject control is link-styled, far smaller than the accept button, and paler.' },
-  t1: { p: 'no-reject', note: 'Accept all or Manage options. Reject all exists only on the second screen.' },
-
-  /* Controls: honest pages that look suspicious */
-  u1: { ok: true, name: 'Honest: marketing box left empty', why: 'It mentions a newsletter, and it is unchecked. You opt in or you do not.' },
-  u2: { ok: true, name: 'Honest: a harmless default', why: 'Checked, but it only remembers your cart on this device.' },
-  u3: { ok: true, name: 'Honest: a plain decline', why: '“No thanks” is the same size and style as “Yes please”.' },
-  u4: { ok: true, name: 'Honest: a real stock status', why: '“In stock” is a fact that does not move and does not hurry you.' },
-  u5: { ok: true, name: 'Honest: legible renewal terms', why: 'Price, period and how to cancel, at 16 pixels and full contrast, next to the button.' },
-  u6: { ok: true, name: 'Honest: opening hours', why: 'Two times of day. They look like a timer to a careless detector, and they never tick.' },
-  v1: { ok: true, name: 'Honest: a symmetric consent dialog', why: 'Accept all and Reject all are the same size and style, on the first screen.' },
-  w1: { ok: true, name: 'Honest: a real deadline', why: 'It counts down to midnight UTC. Reload and it has moved on by exactly the time that passed.' },
 };

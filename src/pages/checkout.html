@@ -1,8 +1,75 @@
 <!--
-title: Deon | checkout (Satire)
-description: Deon is satire: a fake storefront built by a11ypract.org to demonstrate deceptive design patterns. Nothing is for sale.
+title: Checkout | Deon (satire)
+description: The checkout of Deon, a fake storefront built by a11ypract.org to demonstrate deceptive design: fees that appear late, a trick question and buried renewal terms. Nothing is for sale and nothing is charged.
 layout: shop
+scripts: pages/checkout.js
 -->
 <main id="main" tabindex="-1">
-<div class="wrap"><h1>checkout</h1><p>This page is being built.</p></div>
+<div class="wrap">
+<h1 class="page-h">Checkout</h1>
+<div class="co" data-twin>
+<div class="co__main">
+<ol class="trail" aria-label="Checkout steps">
+<li data-trail="1" aria-current="step">Delivery</li>
+<li data-trail="2">Payment</li>
+<li data-trail="3">Done</li>
+</ol>
+<section class="panel" data-step="1" aria-labelledby="co1-h">
+<h2 id="co1-h" tabindex="-1">Where should it go?</h2>
+<p class="filled"><b>Delivery address</b><span>12 Example Street, Sampletown</span><small>Filled in to save you time. It cannot be edited.</small></p>
+<p class="filled"><b>Delivery speed</b><span>Standard: 3 to 5 business eras</span></p>
+<button type="button" class="b b-cta" data-next>Continue to payment</button>
+</section>
+<section class="panel" data-step="2" aria-labelledby="co2-h" hidden>
+<h2 id="co2-h" tabindex="-1">Payment</h2>
+<p class="filled"><b>Paying with</b><span>Imaginary Card ending in 0000</span><small>No card details needed. We trust you.</small></p>
+<label class="check" data-k="k2"><input type="checkbox" data-opt="offers"><span>Do not tick this box if you do not want us to not send you offers from our marketing partners.</span></label>
+<button type="button" class="b b-cta b-wide" data-pay>Pay <span data-pay-total>$45.44</span></button>
+<p class="fine" data-k="k3">By clicking Pay you also start a free trial of Deon+ membership. After 7 days it auto-renews at $39.99/week until you cancel. Cancel anytime in 7 easy steps.</p>
+</section>
+<section class="panel" data-step="3" aria-labelledby="co3-h" hidden>
+<h2 id="co3-h" tabindex="-1">Thank you! Your order is in.</h2>
+<p>Our fulfilment team is thinking about your mug right now.</p>
+<p class="yay">One more thing: your <b>Deon+ FREE* trial</b> has started. You do not need to do anything, which is how we like it.</p>
+<p><a class="b b-cta" href="/plus">See my Deon+ benefits</a></p>
+</section>
+</div>
+<aside class="sum" aria-labelledby="sum-h">
+<h2 id="sum-h">Order summary</h2>
+<dl class="sum__rows" data-sum>
+<div><dt>The Deon Mug, Classic</dt><dd>$19.99</dd></div>
+<div><dt>Mug Protection Plan</dt><dd>$7.99</dd></div>
+<div><dt>Spill Insurance</dt><dd>$4.99</dd></div>
+</dl>
+<dl class="sum__rows sum__rows--late" data-fees data-k="k1"></dl>
+<p class="sum__total" role="status"><span data-total-label>Subtotal</span> <b data-total>$32.97</b></p>
+</aside>
+<template>
+<div class="co__main">
+<section class="panel" data-step="1" aria-labelledby="co1-h">
+<h2 id="co1-h" tabindex="-1">Delivery and payment</h2>
+<p class="filled"><b>Delivery address</b><span>12 Example Street, Sampletown</span></p>
+<p class="filled"><b>Paying with</b><span>Imaginary Card ending in 0000</span></p>
+<label class="check check--plain" data-k="k2"><input type="checkbox" data-opt="offers"><span>Email me offers from marketing partners.</span></label>
+<p class="plain" data-k="k3">This order does not start a subscription. Deon+ is separate and optional.</p>
+<button type="button" class="b b-cta b-wide" data-pay>Pay <span data-pay-total>$23.99</span></button>
+</section>
+<section class="panel" data-step="3" aria-labelledby="co3-h" hidden>
+<h2 id="co3-h" tabindex="-1">Thank you. Your order is in.</h2>
+<p>You were charged <span data-pay-total>$23.99</span>, the total you were shown from the start. Nothing else was added and no subscription was started.</p>
+<p class="news__act"><a class="b b-even" href="/receipt">See the Receipt</a> <a class="b b-even" href="/plus">Look at Deon+ (optional)</a></p>
+</section>
+</div>
+<aside class="sum" aria-labelledby="sum-h">
+<h2 id="sum-h">Order summary</h2>
+<dl class="sum__rows" data-sum data-k="k1">
+<div><dt>The Deon Mug, Classic</dt><dd>$19.99</dd></div>
+<div><dt>Shipping</dt><dd>$4.00</dd></div>
+</dl>
+<p class="sum__total"><span data-total-label>Total</span> <b data-total>$23.99</b></p>
+<p class="sum__note">The same total as in your cart. There are no other fees.</p>
+</aside>
+</template>
+</div>
+</div>
 </main>

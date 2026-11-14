@@ -77,7 +77,8 @@ const fresh = () => ({
   newsletter: null,                             // 'joined' | 'declined' | 'closed'
   order: null,                                  // snapshot taken when "Pay" is pressed
   sub: { state: 'none', plan: null, price: 0, by: null, at: null },
-  cancel: { t0: null, t1: null, steps: 0, tries: 0, result: null },
+  // since/spent: a stopwatch that only runs while the cancel flow is on screen
+  cancel: { t0: null, t1: null, since: null, spent: 0, steps: 0, tries: 0, result: null },
   dee: { opens: 0, closes: 0 },
   results: {},                                  // specimen key -> { v: 'fell'|'dodged'|'free', how }
 });
@@ -124,6 +125,11 @@ export function verdict(k, v, how) {
     s.results[k] = { v: fairNow ? 'free' : v, how };
   });
   log(k, 'choice', { choice: how, verdict: fairNow ? 'free' : v });
+}
+
+/** Note that specimens were put in front of the visitor (a timer, a stock claim: nothing to choose). */
+export function seen(...keys) {
+  for (const k of keys) log(k, 'shown');
 }
 
 /** "Start over": forget everything, including the view flags. */
@@ -186,7 +192,7 @@ export function outcome() {
       completed: c.result === 'cancelled',
       result: c.result,
       steps: c.steps,
-      seconds: c.t0 === null ? 0 : Math.round(((c.t1 ?? now) - c.t0) / 1000),
+      seconds: Math.round((c.spent + (c.since === null ? 0 : now - c.since)) / 1000),
       restarts: c.tries,
     },
     dee: { opened: s.dee.opens, closed: s.dee.closes },

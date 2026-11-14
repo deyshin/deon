@@ -1,8 +1,69 @@
 <!--
-title: Deon | plus (Satire)
-description: Deon is satire: a fake storefront built by a11ypract.org to demonstrate deceptive design patterns. Nothing is for sale.
+title: Deon+ membership. Free* trial | Deon (satire)
+description: The membership page of Deon, a fake storefront built by a11ypract.org to demonstrate deceptive design: a free trial that turns into a bill, buried renewal terms and a lopsided plan choice. Nothing is for sale.
 layout: shop
+scripts: pages/plus.js
 -->
 <main id="main" tabindex="-1">
-<div class="wrap"><h1>plus</h1><p>This page is being built.</p></div>
+<div class="plus wrap" data-twin>
+<div class="plus__main">
+<p class="eyebrow">Deon+ membership</p>
+<h1 data-k="p0">Try Deon+ <span class="free">FREE<sup>*</sup></span></h1>
+<p class="lede">Free* shipping. Early access to the mug you already own. A badge. All of it yours, on us, for a while.</p>
+<p class="yay" data-member hidden>Good news: you are already a member. It was in the small print at checkout. Pick a plan to keep the benefits coming.</p>
+<div data-offer>
+<fieldset class="plans" data-k="p1">
+<legend>Choose your plan</legend>
+<label class="plan plan--big"><input type="radio" name="plan" value="annual" checked><span class="plan__flag">Best value</span><span class="plan__name">Deon+ Annual</span><span class="plan__cost">Just $28.83 a week*</span><span class="plan__sub">One easy payment of $1,499.00</span></label>
+<label class="plan plan--small"><input type="radio" name="plan" value="weekly"><span>Weekly, $39.99</span></label>
+</fieldset>
+<button type="button" class="b b-cta b-wide" data-start>Start my FREE* trial</button>
+</div>
+<div class="panel" data-started hidden>
+<h2 tabindex="-1">You are in!</h2>
+<p data-started-text>Your FREE* trial of Deon+ has started.</p>
+<p><a class="b b-ink" href="/">Keep shopping</a></p>
+</div>
+<p class="fine" data-k="p2">*Free for 7 days. Your plan then renews automatically at the price shown, every period, until you cancel. Cancel anytime in 7 easy steps. Deon Rewards points have no cash value, or any other kind.</p>
+<p class="plus__out" data-k="p3"><a href="/cancel">Membership settings</a></p>
+</div>
+<div class="plus__art" aria-hidden="true"><span>deon<b>+</b></span></div>
+<template>
+<div class="plus__main">
+<p class="eyebrow">Deon+ membership</p>
+<h1 data-k="p0">Deon+ costs $39.99 a week</h1>
+<p class="lede">The first 7 days are free. After that it renews every week until you cancel, and cancelling takes one step.</p>
+<p class="plain" data-member hidden>You already have a Deon+ membership in this session.</p>
+<div data-offer>
+<fieldset class="plans plans--even" data-k="p1">
+<legend>Choose a plan, or none</legend>
+<label class="plan"><input type="radio" name="plan" value="weekly"><span class="plan__name">Weekly</span><span class="plan__cost">$39.99 a week</span></label>
+<label class="plan"><input type="radio" name="plan" value="annual"><span class="plan__name">Annual</span><span class="plan__cost">$1,499.00 a year, about $28.83 a week</span></label>
+</fieldset>
+<p class="plain" data-k="p2">You are charged when the 7 free days end, and again each period until you cancel. We send a reminder 2 days before the first charge.</p>
+<p class="news__act"><button type="button" class="b b-even" data-start>Start the 7-day trial</button> <a class="b b-even" href="/">No thanks</a></p>
+<p class="plain" data-need role="status"></p>
+</div>
+<div class="panel" data-started hidden>
+<h2 tabindex="-1">Your trial has started</h2>
+<p data-started-text>Your trial has started.</p>
+<p class="news__act"><a class="b b-even" href="/">Back to the shop</a></p>
+</div>
+<p class="plain" data-k="p3">Already a member? <a href="/cancel">Cancel membership</a>. It is one step.</p>
+</div>
+<div class="plus__art" aria-hidden="true"><span>deon<b>+</b></span></div>
+</template>
+</div>
+
+<section class="band band--sand" aria-labelledby="perks-h">
+<div class="wrap">
+<p class="eyebrow">Member benefits</p>
+<h2 id="perks-h">Everything you get. Nothing you asked for.</h2>
+<ul class="grid-3">
+<li class="card"><p class="card__icon" aria-hidden="true">&#128230;</p><h3>Free* shipping</h3><p>Shipping is free once the shipping fee, the service fee and the fee fee are paid.</p></li>
+<li class="card"><p class="card__icon" aria-hidden="true">&#9203;</p><h3>Early access</h3><p>See the mug you already bought a full 24 hours before non-members see it.</p></li>
+<li class="card"><p class="card__icon" aria-hidden="true">&#127941;</p><h3>A badge</h3><p>A tasteful gold badge next to your name, in an account area we have not built.</p></li>
+</ul>
+</div>
+</section>
 </main>

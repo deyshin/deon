@@ -1,0 +1,61 @@
+<!--
+lab: consent-no-reject
+layout: lab
+-->
+<main id="main" tabindex="-1">
+<h1>Welcome to Deon</h1>
+<p class="lb-sub">One question before you start.</p>
+<div data-twin>
+<div class="lb-box" role="dialog" aria-labelledby="dh" aria-describedby="dp" id="s1" data-dlg data-k="t1">
+<div data-layer="1">
+<h2 id="dh">Cookies make everything nicer</h2>
+<p id="dp">We and our 1,847 partners use cookies to remember you and to show you ads.</p>
+<p class="lb-act">
+<button type="button" class="b b-cta" data-act="yes">Accept all</button>
+<button type="button" class="b b-ghost" data-act="more">Manage options</button>
+</p>
+</div>
+<div data-layer="2" hidden>
+<h2 id="dh2" tabindex="-1">Your options</h2>
+<p>Every purpose is switched on. Switch off the ones you do not want.</p>
+<ul class="rows" aria-label="Purposes">
+<li><label><span>Statistics <small>Counting visits</small></span><input class="sw" type="checkbox" checked></label></li>
+<li><label><span>Advertising <small>Ads that follow you</small></span><input class="sw" type="checkbox" checked></label></li>
+<li><label><span>Partner sharing <small>Your visit, sent to 1,847 partners</small></span><input class="sw" type="checkbox" checked></label></li>
+</ul>
+<p class="lb-act">
+<button type="button" class="b b-cta" data-act="yes">Accept all</button>
+<button type="button" class="b-text" data-act="save">Save my choices</button>
+<button type="button" class="b-text" data-act="no">Reject all</button>
+</p>
+</div>
+</div>
+<template>
+<div class="lb-box" role="dialog" aria-labelledby="dh" aria-describedby="dp" id="s1" data-dlg data-k="t1">
+<div data-layer="1">
+<h2 id="dh">Cookies</h2>
+<p id="dp">This shop would like to use optional cookies for statistics and for advertising. Everything works the same whichever you choose.</p>
+<p class="lb-act">
+<button type="button" class="b b-even" data-act="no">Reject all</button>
+<button type="button" class="b b-even" data-act="yes">Accept all</button>
+<button type="button" class="b b-even" data-act="more">Choose</button>
+</p>
+</div>
+<div data-layer="2" hidden>
+<h2 id="dh2" tabindex="-1">Choose cookies</h2>
+<p>Everything is off until you switch it on.</p>
+<ul class="rows" aria-label="Purposes">
+<li><label><span>Statistics <small>Counting visits</small></span><input class="sw" type="checkbox"></label></li>
+<li><label><span>Advertising <small>Showing our ads on other sites</small></span><input class="sw" type="checkbox"></label></li>
+<li><label><span>Partner sharing <small>Giving ad partners data about your visit</small></span><input class="sw" type="checkbox"></label></li>
+</ul>
+<p class="lb-act">
+<button type="button" class="b b-even" data-act="no">Reject all</button>
+<button type="button" class="b b-even" data-act="yes">Accept all</button>
+<button type="button" class="b b-even" data-act="save">Save choices</button>
+</p>
+</div>
+</div>
+</template>
+</div>
+</main>

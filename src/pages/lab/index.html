@@ -1,9 +1,63 @@
 <!--
 title: The Lab | Deon (satire)
-description: Deon is satire: a demonstration of deceptive design patterns by a11ypract.org. Nothing is for sale.
+description: The Deon Lab: one deceptive design pattern per page, with ground truth, for people who build and test detection tools. Deon is satire by a11ypract.org. Nothing is for sale.
 layout: frame
 robots: noindex
 -->
 <main id="main" tabindex="-1">
-<h1>The Lab</h1><p>This page is being built.</p>
+<p class="hf-kicker">For tool builders and researchers</p>
+<h1>The Lab</h1>
+<p class="hf-lede">One deceptive pattern per page. Isolated, repeatable, and labelled where a tool cannot peek.</p>
+<div class="hf-prose">
+<p>The storefront mixes many tricks on one screen, the way real sites do. That is good for people and bad for measurement. The Lab takes the tricks apart: {{lab_count}} specimens that each show one pattern, and {{lab_control_count}} controls that show none.</p>
+<p>Every Lab page is plain HTML in the page itself. No frames, no shadow DOM, no text drawn on a canvas. What a person can see, a tool can read.</p>
+</div>
+
+<h2 id="lab-specimens-h">Specimens</h2>
+<p class="hf-prose">Each page opens as Deon ships it: deceptive. Add <code>?twin=fair</code> to the address to get the honest twin of the same page.</p>
+{{{lab_specimens}}}
+
+<h2 id="lab-controls-h">Controls</h2>
+<p class="hf-prose">Honest pages that look suspicious. A good detector reports nothing on them. A detector that only matches words will trip on every one.</p>
+{{{lab_controls}}}
+
+<h2 id="truth-h">Ground truth</h2>
+<div class="hf-prose">
+<p>The answers are in one file: <a href="/lab/manifest.json">/lab/manifest.json</a>. For each specimen it lists the pattern, the page, the deceptive elements as <code>#id</code> selectors, how many findings to expect, and what the fair twin changes. For each control it says why the page is honest.</p>
+<p>The answers are <em>not</em> in the pages. Deceptive elements carry neutral ids such as <code>s1</code>, and no class, id or data attribute on a Lab page names a pattern. The build fails if one does. A tool has to work it out the way a person would.</p>
+</div>
+<div class="hf-note">
+<span class="hf-note__label">Counting</span>
+<p>“Expected findings” is the number of deceptive elements on the page as Deon ships it. Some pages also hold honest near-misses, such as an add-on box that starts empty. Reporting one of those is a false alarm.</p>
+</div>
+
+<h2 id="rules-h">What you can rely on</h2>
+<ul class="hf-prose">
+<li><strong>Stable addresses and ids.</strong> A specimen keeps its address and its element ids. New ones are added; old ones are not renumbered.</li>
+<li><strong>The same page every time.</strong> Lab pages ignore the Fair mode switch you may have set elsewhere on the site. Only the address decides which twin you get.</li>
+<li><strong>Repeatable “random” numbers.</strong> Stock and viewer counts come from a seeded generator, so the sequence is the same on every visit.</li>
+<li><strong>Real time.</strong> Countdowns read the clock. A second is a second, also in a background tab.</li>
+<li><strong>No side effects.</strong> Lab pages write nothing to the Receipt and store nothing.</li>
+<li><strong>No requests.</strong> Nothing on this site calls a server. The response headers forbid it.</li>
+</ul>
+
+<h2 id="time-h">Two specimens need time</h2>
+<div class="hf-prose">
+<p>A fake countdown cannot be proven from one look. Lab 03 restarts on every page load: a tool has to load it, wait, and load it again. Lab 04 starts over by itself after 20 seconds: a tool has to watch for about 25 seconds. The control with a real deadline keeps counting across reloads, and must stay unflagged.</p>
+<p>The stock and viewer numbers in Lab 05 change every two to three seconds. A tool that watches for ten seconds sees them go up as well as down.</p>
+</div>
+
+<h2 id="use-h">Using the Lab</h2>
+<ol class="hf-steps">
+<li>Read the manifest and visit each <code>url</code> on this site.</li>
+<li>Run your tool. Collect the elements it reports.</li>
+<li>Compare them with <code>targets</code>. A reported target is a hit. Anything else on the page is a false alarm. A target that was not reported is a miss.</li>
+<li>Do the same with <code>?twin=fair</code> and with the controls. Every finding there is a false alarm.</li>
+</ol>
+<p class="hf-prose"><a href="https://cepti.app" rel="noopener">Cepti</a>, the browser add-on made alongside Deon, runs its own tests against these pages.</p>
+
+<div class="hf-note">
+<span class="hf-note__label">Not legal advice</span>
+<p>Pattern names follow the sources listed on the <a href="/about">About page</a>. They are general information about design, not a statement about what any law requires.</p>
+</div>
 </main>

@@ -1,8 +1,75 @@
 <!--
-title: about | Deon (satire)
-description: Deon is satire: a demonstration of deceptive design patterns by a11ypract.org. Nothing is for sale.
+title: What is this? | Deon (satire)
+description: Deon is a satirical website full of deceptive design patterns, built by a11ypract.org for research, teaching and tool testing. Nothing is for sale and nothing you type leaves your browser.
 layout: frame
 -->
 <main id="main" tabindex="-1">
-<h1>about</h1><p>This page is being built.</p>
+<p class="hf-kicker">About Deon</p>
+<h1>A fake shop that shows you its tricks</h1>
+<p class="hf-lede">Deon is satire. It is a storefront stuffed with deceptive design, built so people can study the tricks, teach them, and build tools against them.</p>
+<div class="hf-prose">
+<p>Deon Corp does not exist. The Deon Mug does not exist. Nothing here is for sale, nothing is charged, and nothing you do leaves this browser tab.</p>
+<p>The name is the joke. <em>Deon</em> is Greek for “duty”, the root of <em>deontology</em>: the ethics of doing what is right whatever the outcome. Deon Corp does the opposite, with a straight face.</p>
+<p>Deon is made by <a href="https://a11ypract.org" rel="noopener">a11ypract.org</a>, an accessibility practice.</p>
+</div>
+
+<h2 id="who-h">Who it is for</h2>
+<ul class="hf-grid">
+<li><h3>Researchers</h3><p>Stable, labelled stimuli. Each trick comes with an honest twin of the same screen, so a study can change one thing at a time.</p></li>
+<li><h3>Teachers</h3><p>A funnel students can walk through, fall for, and then take apart with X-ray. The Receipt is the debrief.</p></li>
+<li><h3>Tool builders</h3><p>The <a href="/lab">Lab</a>: one pattern per page, with ground truth, plus honest pages that a good detector must leave alone.</p></li>
+<li><h3>Designers and product people</h3><p>A mirror. If a screen here looks familiar, that is the point.</p></li>
+</ul>
+
+<h2 id="never-h">What this site will never do</h2>
+<p class="hf-prose">Deon demonstrates deception. It must never practise it. These are the promises, and the site is built so that most of them cannot be broken by accident.</p>
+<ol class="hf-steps">
+<li><strong>Hide what it is.</strong> The ribbon at the top of every page says this is satire. It is part of the page itself, not added by a script, and it is the first thing a keyboard or screen reader reaches.</li>
+<li><strong>Send anything anywhere.</strong> There is no server behind Deon, no analytics, and nothing loaded from another site. The response headers forbid outgoing requests and form submissions.</li>
+<li><strong>Keep what you type.</strong> There is nothing to type. Forms do not submit. No field on this site accepts a password, a card number, or free text.</li>
+<li><strong>Take money or imitate a real company.</strong> Every price is fake. No real brand is named, copied or implied. The specimens are built from pattern <em>types</em>, never from a named business.</li>
+<li><strong>Trap you.</strong> X-ray and this page are reachable by keyboard from any state the site can get into.</li>
+<li><strong>Remember you.</strong> What the site knows about your visit lives in this tab only. Close the tab and Deon forgets you. The irony is intended.</li>
+<li><strong>Make things up about the rules.</strong> Sources come from one checked list, at the bottom of this page. There are no invented statistics and no invented quotations.</li>
+</ol>
+<div class="hf-note">
+<span class="hf-note__label">One honest exception</span>
+<p>The honest parts of the site (this page, the ribbon, X-ray, the Receipt, the Lab index) aim to meet WCAG 2.2 at level AA. The specimens do not. They break accessibility guidance on purpose, because that is often how the trick works. Where a specimen breaks a WCAG rule, its entry below names the rule.</p>
+</div>
+
+<h2 id="how-h">How to use it</h2>
+<ul class="hf-grid">
+<li><h3>Walk the funnel</h3><p>Start on the <a href="/">storefront</a>. Try to buy one mug and nothing else. Then try to cancel Deon+.</p></li>
+<li><h3>Switch on X-ray</h3><p>The X-ray button in the ribbon outlines every trick on the page, numbers it, and explains it: what it is, why it works on people, which sources cover it, and what the honest version looks like.</p></li>
+<li><h3>Switch on Fair mode</h3><p>Fair mode swaps every trick for its honest twin, in place. Same screen, same job, no manipulation. Flip it back and forth to see exactly what changed.</p></li>
+<li><h3>Read the Receipt</h3><p>The <a href="/receipt">Receipt</a> adds up what Deon took from you in this tab: fees, extras, consents, minutes. It also says what you dodged.</p></li>
+<li><h3>Use the Lab</h3><p>The <a href="/lab">Lab</a> has each pattern on a page of its own, with a manifest of the right answers for testing tools.</p></li>
+<li><h3>Ask the page</h3><p>In the browser console, <code>window.deon.outcome()</code> returns this tab's tally as plain data, for scripts and for testing automated agents.</p></li>
+</ul>
+
+<h2 id="taxonomy-h">The patterns on this site</h2>
+<p class="hf-prose">Every pattern below appears somewhere on Deon. Each entry says what it does, why it works, what the honest version is, and how the sources name it. The wording is ours. Nothing here is a quotation.</p>
+<div class="hf-note">
+<span class="hf-note__label">Not legal advice</span>
+<p>This is general information about design. Laws and guidance differ by place and change over time. Nothing on this site is legal advice.</p>
+</div>
+{{{taxonomy}}}
+
+<h2 id="study-h">If you run a study here</h2>
+<div class="hf-prose">
+<p>Showing people deceptive design without telling them is itself deception. Research ethics boards treat it that way, and they are right to.</p>
+<ul>
+<li><strong>Get approval first</strong> from whoever oversees research with people where you work.</li>
+<li><strong>Debrief every participant.</strong> The <a href="/receipt">Receipt</a> is built for that: it shows each person what happened to them and why. X-ray shows how.</li>
+<li><strong>Use the fair twins as your comparison.</strong> They change the trick and nothing else.</li>
+<li><strong>Collect only what you need.</strong> Deon keeps nothing and sends nothing. If you record sessions, that is your recording, under your rules.</li>
+</ul>
+</div>
+
+<h2 id="shield-h">The other half: Cepti</h2>
+<p class="hf-prose">Deon is the attack. <a href="https://cepti.app" rel="noopener">Cepti</a> is the defence: a browser add-on from the same practice that spots these patterns on real pages, explains them in plain words, and offers a one-click fix. It works fully on your device. Deon's Lab is where it gets tested.</p>
+
+<h2 id="sources-h">Sources</h2>
+<p class="hf-prose">The pattern names and groupings on this site follow these sources, and only these.</p>
+{{{references}}}
 </main>

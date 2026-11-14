@@ -36,7 +36,8 @@ for (const host of document.querySelectorAll('[data-twin]')) {
   }
   fairTpl?.remove();
   host.dataset.twin = 'd';
-  twins.push({ host, d: deceptive, f: fairTpl || document.createElement('template') });
+  // A host without a <template> has no separate twin: it shows the same thing in both modes.
+  twins.push({ host, d: deceptive, f: fairTpl || deceptive });
 }
 
 const renderers = [];

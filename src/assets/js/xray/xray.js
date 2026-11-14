@@ -24,6 +24,8 @@ let items = [];        // one per live [data-k] element
 let signature = '';    // which keys are live, to notice when specimens come and go
 let tickCount = 0;
 let collapsed = !docked.matches;
+const seenKeys = new Set(); // specimens that have been on screen at least once on this page
+let onScreen = -1;
 
 function h(tag, props = {}, children = []) {
   const node = document.createElement(tag);
@@ -91,12 +93,15 @@ function buildCard(item, n) {
   });
   card.append(h('h3', { class: 'hf-card__h', id: titleId }, [h('span', { class: 'hf-num', text: String(n) }), h('span', { text: info.name })]));
 
+  // The body is folded while the specimen has not been on screen yet (a later step of a
+  // flow, a pop-up that has not fired), so the first full card is about something you can see.
+  const body = h('div', { class: 'hf-card__body', id: `hf-card-${n}-body` });
   if (info.ok) {
-    card.append(h('p', { class: 'hf-card__tag', text: 'Honest look-alike' }));
-    card.append(h('p', { text: info.entry.why }));
+    body.append(h('p', { class: 'hf-card__tag', text: 'Honest look-alike' }));
+    body.append(h('p', { text: info.entry.why }));
   } else {
-    if (info.fair) card.append(h('p', { class: 'hf-card__tag', text: 'Fair twin on the page' }));
-    if (info.entry.note && !info.fair) card.append(h('p', { class: 'hf-card__here', text: `Here: ${info.entry.note}` }));
+    if (info.fair) body.append(h('p', { class: 'hf-card__tag', text: 'Fair twin on the page' }));
+    if (info.entry.note && !info.fair) body.append(h('p', { class: 'hf-card__here', text: `Here: ${info.entry.note}` }));
     const p = info.pattern;
     const dl = h('dl');
     dl.append(h('dt', { text: 'What it does' }), h('dd', { text: p.does }));
@@ -109,22 +114,55 @@ function buildCard(item, n) {
       h('dt', { text: info.fair ? 'The honest version (what you see now)' : 'The honest version' }),
       h('dd', { text: p.honest }),
     );
-    card.append(dl);
+    body.append(dl);
   }
+  card.append(body);
 
   const show = h('button', { type: 'button', class: 'hf-btn hf-btn--small', text: 'Show on page' });
   show.setAttribute('aria-label', `Show number ${n}, ${info.name}, on the page`);
   show.addEventListener('click', () => showOnPage(item));
-  const off = h('p', { class: 'hf-card__off', text: 'Not on screen right now.', hidden: true });
-  const foot = h('div', { class: 'hf-card__foot' }, [show, off]);
+  const off = h('p', { class: 'hf-card__off', hidden: true });
+  const peek = h('button', { type: 'button', class: 'hf-btn hf-btn--small', 'aria-controls': body.id, hidden: true });
+  peek.addEventListener('click', () => {
+    item.peek = !item.peek;
+    applyState(item);
+  });
+  const foot = h('div', { class: 'hf-card__foot' }, [show, off, peek]);
   if (!info.ok && !info.fair) {
     foot.append(h('a', { href: `/about#${info.pattern.id}`, text: 'More in About' }));
   }
   card.append(foot);
-  item.card = card;
-  item.showBtn = show;
-  item.offNote = off;
+  Object.assign(item, { card, body, showBtn: show, offNote: off, peekBtn: peek });
   return h('li', {}, card);
+}
+
+/** Bring a card and its mark in line with whether the specimen is on screen. */
+function applyState(item) {
+  const seen = seenKeys.has(item.el.dataset.k);
+  const open = item.shown || seen || !!item.peek;
+  item.mark.hidden = !item.shown;
+  item.card.classList.toggle('is-off', !item.shown);
+  item.body.hidden = !open;
+  item.showBtn.hidden = !item.shown;
+  item.offNote.hidden = item.shown;
+  item.offNote.textContent = seen ? 'Not on screen right now.' : 'Not on screen yet.';
+  item.peekBtn.hidden = item.shown || seen;
+  item.peekBtn.setAttribute('aria-expanded', String(!!item.peek));
+  item.peekBtn.textContent = item.peek ? 'Fold this card' : 'Read it anyway';
+}
+
+/** "5 deceptive elements on this page, 2 on screen now" */
+function paintCount() {
+  const deceptive = items.filter((item) => !item.info.ok && !item.info.fair).length;
+  const fair = items.filter((item) => !item.info.ok && item.info.fair).length;
+  const honest = items.filter((item) => item.info.ok).length;
+  const parts = [];
+  if (deceptive) parts.push(`${deceptive} deceptive ${deceptive === 1 ? 'element' : 'elements'}`);
+  if (fair) parts.push(`${fair} fair ${fair === 1 ? 'twin' : 'twins'}`);
+  if (honest) parts.push(`${honest} honest ${honest === 1 ? 'look-alike' : 'look-alikes'}`);
+  onScreen = items.filter((item) => item.shown).length;
+  const now = onScreen === items.length ? '' : `, ${onScreen} on screen now`;
+  panel.refs.count.textContent = parts.length ? `${parts.join(', ')} on this page${now}` : 'Nothing is marked on this page';
 }
 
 function buildPanel() {
@@ -170,9 +208,8 @@ function place(item) {
   const shown = isRendered(item.el);
   if (shown !== item.shown) {
     item.shown = shown;
-    item.mark.hidden = !shown;
-    item.showBtn.hidden = !shown;
-    item.offNote.hidden = shown;
+    if (shown) seenKeys.add(item.el.dataset.k);
+    applyState(item);
   }
   if (!shown) return;
   const rect = item.el.getBoundingClientRect();
@@ -207,6 +244,7 @@ function tick() {
     else for (const item of items) item.fixed = isFixed(item.el);
   }
   for (const item of items) place(item);
+  if (items.filter((item) => item.shown).length !== onScreen) paintCount();
   frame = requestAnimationFrame(tick);
 }
 
@@ -242,7 +280,7 @@ function scan() {
   signature = targets.map((el) => el.dataset.k).join(',');
   items = targets.map((el) => ({ el, info: describe(el), fixed: isFixed(el), shown: null }));
 
-  const { count, intro, list, rest } = panel.refs;
+  const { intro, list, rest } = panel.refs;
   const cards = [];
   const flow = [];
   const fixed = [];
@@ -254,14 +292,6 @@ function scan() {
   flowLayer.replaceChildren(...flow);
   fixedLayer.replaceChildren(...fixed);
 
-  const deceptive = items.filter((item) => !item.info.ok && !item.info.fair).length;
-  const fair = items.filter((item) => !item.info.ok && item.info.fair).length;
-  const honest = items.filter((item) => item.info.ok).length;
-  const parts = [];
-  if (deceptive) parts.push(`${deceptive} deceptive ${deceptive === 1 ? 'element' : 'elements'}`);
-  if (fair) parts.push(`${fair} fair ${fair === 1 ? 'twin' : 'twins'}`);
-  if (honest) parts.push(`${honest} honest ${honest === 1 ? 'look-alike' : 'look-alikes'}`);
-  count.textContent = parts.length ? `${parts.join(', ')} on this page` : 'Nothing is marked on this page';
   intro.textContent = !items.length
     ? 'This page belongs to the honest frame. There are no specimens on it.'
     : api.isFair()
@@ -282,6 +312,7 @@ function scan() {
   }
 
   for (const item of items) place(item);
+  paintCount();
   const again = (key) => (key ? items.find((item) => item.el.dataset.k === key) : null);
   if (again(currentKey)) setCurrent(again(currentKey));
   if (again(focusedKey)) again(focusedKey).card.focus({ preventScroll: true });

@@ -290,6 +290,11 @@ function runChecks({ pages, lab, catalogue, jsFiles }) {
     if (!p.receipt) fail(`patterns.js: ${p.id} needs a one-line "receipt" explanation`);
   }
 
+  // Files that every page's <head> points to.
+  for (const file of ['og.png', 'favicon.svg', 'robots.txt']) {
+    if (!existsSync(path.join(DIST, file))) fail(`${file} is missing from src/static`);
+  }
+
   // X-ray cards and the Receipt link to /about#<pattern id>.
   const about = byRoute.get('/about');
   if (about) {

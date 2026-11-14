@@ -201,6 +201,11 @@ body { margin: 0; background: var(--hf-paper); }
 .hf-legal { margin: 6px 0 0; color: var(--hf-ink-2); font-size: 13px; font-style: italic; }
 .hf-card__foot { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .hf-card__off { margin: 0; color: var(--hf-ink-2); font-size: 14px; }
+.hf-xray a { display: inline-flex; align-items: center; min-height: 28px; color: var(--hf-accent); font-size: 14px; text-underline-offset: 3px; }
+.hf-xray a:hover { text-decoration-thickness: 2px; }
+.hf-card.is-off { border-left-style: dashed; }
+.hf-card.is-off .hf-card__h { margin-bottom: 0; }
+.hf-card__body[hidden] + .hf-card__foot { margin-top: 8px; }
 
 .hf-btn {
   appearance: none; -webkit-appearance: none;

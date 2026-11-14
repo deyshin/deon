@@ -37,6 +37,7 @@
   font: 400 17px/1.55 var(--sans);
 }
 .shop img { max-width: 100%; height: auto; display: block; }
+:where(.shop) a { color: inherit; text-underline-offset: 3px; }
 .shop :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .shop main:focus { outline: none; }
 .shop h1, .shop h2, .shop h3 { margin: 0; letter-spacing: -.02em; }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" class="no-js"{{{htmlAttrs}}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{{robots}}}
+{{{canonicalTag}}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deon (satire)">
+<meta property="og:title" content="{{ogTitle}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{site}}/og.png">
+<meta property="og:image:alt" content="Deon. A satirical demonstration of deceptive design. Nothing is for sale.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1a2b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/frame.css">
+{{{styles}}}
+<script src="/assets/js/early.js"></script>
+</head>
+<body class="{{bodyClass}}">
+{{> ribbon}}
+<noscript>
+<p class="hf-noscript"><strong>JavaScript is off.</strong> Most of the deceptive patterns on this site need JavaScript to move, pop up and count down, so some of them will sit still. X-ray and Fair mode need it too. The label above still holds: this is satire, nothing is for sale, and nothing you type leaves your browser.</p>
+</noscript>
+<div id="hf-xray-mount"></div>
+{{{content}}}
+<script type="module" src="/assets/js/core.js"></script>
+{{{scripts}}}
+</body>
+</html>

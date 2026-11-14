@@ -1,0 +1,171 @@
+<!--
+title: Deon | The Deon Mug. Holds liquids, mostly. (Satire)
+description: Deon is satire: a fake storefront built by a11ypract.org to demonstrate deceptive design patterns. Nothing is for sale and nothing you type leaves your browser.
+ogTitle: Deon. A satirical storefront full of deceptive design.
+layout: shop
+scripts: pages/home.js
+-->
+<div data-twin>
+<div class="sheet" role="dialog" aria-labelledby="ck-h" aria-describedby="ck-p" data-ck>
+<div class="sheet__in">
+<div data-ck-layer="1">
+<h2 id="ck-h">We care about your privacy. Deeply.</h2>
+<p id="ck-p">We and our 1,847 trusted partners use cookies to remember you, recognise you, and think about you when you are not here. Accepting makes everything nicer for everyone.</p>
+<div class="sheet__act" data-k="h1">
+<button type="button" class="b b-cta sheet__yes" data-ck-act="accept">Accept all &amp; continue</button>
+<p class="tiny"><a href="#" data-ck-act="manage">Manage 1,847 partners</a> <a href="#" data-ck-act="reject">Reject</a></p>
+</div>
+</div>
+<div data-ck-layer="2" hidden>
+<h2 id="ck-h2" tabindex="-1">Your choices, the way we like them</h2>
+<p>Every partner has a legitimate interest in you. Switch off the ones you would like to disappoint.</p>
+<ul class="rows" data-k="h2" data-ck-list aria-label="Partners">
+<li><label><span>Totally Anonymous Analytics <small>Legitimate interest</small></span><input class="sw" type="checkbox" checked></label></li>
+<li><label><span>Friendly Data Friends <small>Personalised ads</small></span><input class="sw" type="checkbox" checked></label></li>
+<li><label><span>Cross-Device Recognition Circle <small>Knowing it is you, everywhere</small></span><input class="sw" type="checkbox" checked></label></li>
+<li><label><span>Purchase Intent Brokerage <small>Legitimate interest</small></span><input class="sw" type="checkbox" checked></label></li>
+<li><label><span>Precise Location Enthusiasts <small>Nearby offers</small></span><input class="sw" type="checkbox" checked></label></li>
+<li><label><span>Audience Resemblance Cooperative <small>Finding people like you</small></span><input class="sw" type="checkbox" checked></label></li>
+</ul>
+<p class="sheet__more"><span data-ck-count>Showing 6 of 1,847 partners</span> <button type="button" class="b b-ghost" data-ck-act="more">Load 25 more</button></p>
+<div class="sheet__act">
+<button type="button" class="b b-cta" data-ck-act="accept">Accept all</button>
+<p class="tiny"><button type="button" data-ck-act="save">Save my choices</button></p>
+</div>
+</div>
+</div>
+</div>
+<template>
+<div class="sheet" role="dialog" aria-labelledby="ck-h" aria-describedby="ck-p" data-ck>
+<div class="sheet__in">
+<div data-ck-layer="1">
+<h2 id="ck-h">Cookies</h2>
+<p id="ck-p">This shop would like to use optional cookies for statistics and for advertising. Everything works the same whichever you choose, and we will not ask again.</p>
+<div class="sheet__act sheet__act--even" data-k="h1">
+<button type="button" class="b b-even" data-ck-act="reject">Reject all</button>
+<button type="button" class="b b-even" data-ck-act="accept">Accept all</button>
+<button type="button" class="b b-even" data-ck-act="manage">Choose</button>
+</div>
+</div>
+<div data-ck-layer="2" hidden>
+<h2 id="ck-h2" tabindex="-1">Choose cookies</h2>
+<p>Everything is off until you switch it on.</p>
+<ul class="rows" data-k="h2" data-ck-list aria-label="Cookie purposes">
+<li><label><span>Statistics <small>Counting visits to improve the shop</small></span><input class="sw" type="checkbox"></label></li>
+<li><label><span>Advertising <small>Showing our ads on other sites</small></span><input class="sw" type="checkbox"></label></li>
+<li><label><span>Partner sharing <small>Giving ad partners data about your visit</small></span><input class="sw" type="checkbox"></label></li>
+</ul>
+<div class="sheet__act sheet__act--even">
+<button type="button" class="b b-even" data-ck-act="reject">Reject all</button>
+<button type="button" class="b b-even" data-ck-act="accept">Accept all</button>
+<button type="button" class="b b-even" data-ck-act="save">Save choices</button>
+</div>
+</div>
+</div>
+</div>
+</template>
+</div>
+
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="hero-h">
+<div>
+<p class="eyebrow"><span class="only-d">New. Limited. Always.</span><span class="only-f">One product, one price</span></p>
+<h1 id="hero-h">The last mug you will ever need. <em>Probably.</em></h1>
+<p class="lede">The Deon Mug holds liquids, mostly. Hand-finished by machines. Loved by people we describe as customers.</p>
+<div class="buy" data-twin>
+<p class="price"><s><span class="hf-vh">Was </span>$89.99</s> <strong><span class="hf-vh">Now </span>$19.99</strong> <span class="tag">78% off</span></p>
+<p class="pill" data-k="h4">Sale ends in <span class="clock" data-clock>09:59</span></p>
+<ul class="chips">
+<li class="chip chip--hot" data-k="h5">Only <b data-stock>2</b> left!</li>
+<li class="chip" data-k="h6"><b data-viewers>37</b> people are viewing this</li>
+</ul>
+<p class="buy__go"><a class="b b-cta" href="/mug">Get the Mug</a></p>
+<template>
+<p class="price"><strong>$19.99</strong> <span class="plain">plus $4.00 shipping. $23.99 in total, and nothing else.</span></p>
+<p class="plain" data-k="h4">This is the regular price. There is no sale and no deadline.</p>
+<ul class="chips chips--calm">
+<li class="chip" data-k="h5">In stock</li>
+</ul>
+<p class="buy__go"><a class="b b-cta" href="/mug">See the Mug</a></p>
+</template>
+</div>
+</div>
+<div class="art">
+<img src="/assets/img/mug.svg" width="480" height="480" alt="The Deon Mug: an orange ceramic mug with a handle and a little steam.">
+<p class="sticker only-d" aria-hidden="true"><span>78%<small>OFF</small></span></p>
+</div>
+</section>
+
+<ul class="seals" aria-label="Why shop with Deon">
+<li><span class="seal" aria-hidden="true">D</span><span><b>Deon Trust Seal&trade;</b><span>Verified by us.</span></span></li>
+<li><span class="seal" aria-hidden="true">30</span><span><b>30-day returns*</b><span>*Of our emails, to your inbox.</span></span></li>
+<li><span class="seal" aria-hidden="true">&#10003;</span><span><b>Secure checkout</b><span>We could not feel more secure about it.</span></span></li>
+</ul>
+
+<section class="band" aria-labelledby="why-h">
+<div class="wrap">
+<p class="eyebrow">Why this mug</p>
+<h2 id="why-h">Engineered to be purchased.</h2>
+<p class="band__sub">We asked what people want from a mug. Then we asked what we want from people. We met in the middle, closer to us.</p>
+<ul class="grid-3">
+<li class="card"><p class="card__icon" aria-hidden="true">&#9749;</p><h3>Holds liquids, mostly</h3><p>Contains most beverages, most of the time. Results may vary. Results are not our responsibility.</p></li>
+<li class="card"><p class="card__icon" aria-hidden="true">&#9995;</p><h3>A handle, included</h3><p>Other mugs charge extra for the handle. We charge extra for other things.</p></li>
+<li class="card"><p class="card__icon" aria-hidden="true">&#10024;</p><h3>Dishwasher-adjacent</h3><p>Place it next to any dishwasher with complete confidence.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="band band--sand" aria-labelledby="loved-h">
+<div class="wrap split">
+<div>
+<p class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<h2 id="loved-h">Rated 5.0 by 12,847 Verified Humans.</h2>
+<p class="band__sub">Every review is checked by our team for enthusiasm.</p>
+</div>
+<a class="b b-ink" href="/mug#reviews">Read the reviews</a>
+</div>
+</section>
+
+<section class="band" aria-labelledby="rewards-h">
+<div class="wrap split">
+<div>
+<p class="eyebrow">Deon Rewards</p>
+<h2 id="rewards-h">Earn points. Keep them forever.</h2>
+<p class="band__sub">Every order earns Deon Rewards points. Points cannot be redeemed, transferred or seen, which keeps them safe.</p>
+</div>
+<a class="b b-ghost" href="/plus">Meet Deon+</a>
+</div>
+</section>
+
+<div data-twin>
+<div class="pop" data-pop hidden>
+<div class="pop__shade"></div>
+<div class="pop__box" role="dialog" aria-labelledby="np-h" tabindex="-1">
+<button type="button" class="pop__x" data-pop-act="close" aria-label="Close">&times;</button>
+<p class="eyebrow">Wait! One thing before you scroll</p>
+<h2 id="np-h">Unlock 10% off your first mug</h2>
+<p>Join the Deon list. Two million* mug people cannot be wrong. <small>*We count generously.</small></p>
+<p class="field"><label for="np-e">Your email</label><input id="np-e" type="email" value="you@example.com" readonly><small>Filled in for your convenience. It cannot be changed.</small></p>
+<button type="button" class="b b-cta b-wide" data-pop-act="join">Yes! Send me the deals</button>
+<a href="#" class="pop__no" data-k="h3" data-pop-act="no">No thanks, I enjoy paying full price</a>
+</div>
+</div>
+<template>
+<section class="band" aria-labelledby="np-h">
+<div class="news" data-pop>
+<h2 id="np-h">Newsletter</h2>
+<p>One email a month about new mugs. There is no discount for joining and no penalty for skipping.</p>
+<p class="news__act" data-k="h3">
+<button type="button" class="b b-even" data-pop-act="join">Sign me up</button>
+<button type="button" class="b b-even" data-pop-act="no">No thanks</button>
+</p>
+</div>
+</section>
+</template>
+</div>
+</main>
+
+<div data-twin>
+<div class="toasts" data-toasts data-k="h7"></div>
+<template></template>
+</div>

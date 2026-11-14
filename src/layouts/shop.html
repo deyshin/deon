@@ -1,0 +1,52 @@
+<!--
+layout: base
+bodyClass: is-shop
+styles: shop.css
+scripts: shop/shell.js
+specimen: yes
+-->
+<div class="shop" id="shop">
+<p class="sh-bar"><span class="only-d">Free* shipping on every order <small>*Shipping not included</small></span><span class="only-f">Shipping is $4.00 on every order</span></p>
+<div class="sh-head">
+<a class="sh-logo" href="/" aria-label="Deon Corp, home">deon<span aria-hidden="true">.</span></a>
+<nav class="sh-nav" aria-label="Deon Corp">
+<a href="/mug" data-cur>The Mug</a>
+<a href="/plus" data-cur>Deon+</a>
+<a href="/cart" data-cur>Cart <span class="sh-count" data-cart-count>0</span></a>
+</nav>
+</div>
+{{{content}}}
+<footer class="sh-foot">
+<div class="wrap sh-foot__grid">
+<div>
+<p class="sh-logo sh-logo--foot">deon<span aria-hidden="true">.</span></p>
+<p>Doing the right thing, eventually. Terms apply.</p>
+</div>
+<div>
+<h2>Company</h2>
+<ul>
+<li>Careers: Growth Hacker (Ethics-Adjacent). Position filled by an A/B test.</li>
+<li>Press: we wrote some ourselves.</li>
+<li>Status: Unsubscribe has been degraded since launch.</li>
+</ul>
+</div>
+<div>
+<h2>Shop</h2>
+<ul>
+<li><a href="/mug">The Deon Mug</a></li>
+<li><a href="/plus">Deon+ membership</a></li>
+<li><a href="/cart">Cart</a></li>
+</ul>
+</div>
+<div>
+<h2>Deon Rewards</h2>
+<p>Earn points on every order. Points cannot be redeemed, transferred or seen.</p>
+</div>
+</div>
+<div class="wrap sh-foot__base">
+<p>&copy; {{year}} Deon Corp. All rights reserved, including a few of yours.</p>
+<p class="sh-foot__tiny"><a href="/cancel">Membership settings</a></p>
+</div>
+</footer>
+{{> dee}}
+</div>

@@ -1,0 +1,7 @@
+# Deon is satire: a demonstration of deceptive design by a11ypract.org.
+# Nothing is for sale. See https://deon.website/about
+# The Lab pages carry "noindex"; they stay crawlable so that the tag can be read.
+User-agent: *
+Allow: /
+
+Sitemap: https://deon.website/sitemap.xml

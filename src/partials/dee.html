@@ -1,0 +1,27 @@
+<div data-twin>
+<div class="dee" data-dee data-k="d1">
+<button type="button" class="dee__fab" data-dee-act="toggle" aria-expanded="false" aria-controls="dee-box"><span aria-hidden="true">D</span><span class="hf-vh">Chat with Dee, the assistant</span></button>
+<div class="dee__box" id="dee-box" role="group" aria-label="Dee, the assistant" hidden>
+<p class="dee__top"><strong>Dee</strong> <span>Assistant. Always here.</span> <button type="button" class="dee__x" data-dee-act="close" aria-label="Close Dee">&times;</button></p>
+<p class="dee__msg" data-dee-msg>Hi! I am Dee. I noticed you have not bought a mug yet. Is everything okay?</p>
+<p class="dee__replies">
+<button type="button" data-dee-say="sale">Tell me about the sale</button>
+<button type="button" data-dee-say="real">Is this shop real?</button>
+<button type="button" data-dee-say="stop">Please stop popping up</button>
+</p>
+</div>
+</div>
+<template>
+<div class="dee dee--plain" data-dee data-k="d1">
+<button type="button" class="dee__fab dee__fab--plain" data-dee-act="toggle" aria-expanded="false" aria-controls="dee-box">Help</button>
+<div class="dee__box" id="dee-box" role="group" aria-label="Help" hidden>
+<p class="dee__top"><strong>Help</strong> <button type="button" class="dee__x" data-dee-act="close" aria-label="Close help">&times;</button></p>
+<p class="dee__msg" data-dee-msg>This is the help box. It opens when you ask for it and stays closed when you close it.</p>
+<p class="dee__replies">
+<button type="button" data-dee-say="real">Is this shop real?</button>
+<button type="button" data-dee-say="leave">How do I cancel Deon+?</button>
+</p>
+</div>
+</div>
+</template>
+</div>

@@ -120,7 +120,7 @@ function wireCookies({ fair, reason }) {
 
 function wireHero({ fair }) {
   if (fair) return; // the fair twin is plain text: nothing ticks, nothing moves
-  ticker(document.querySelector('[data-clock]'), { from: 599 });
+  ticker(document.querySelector('[data-clock]'), { from: 599, loop: true }); // and again after 00:00, forever
   jitter(document.querySelector('[data-stock]'), { min: 1, max: 4, every: [2600, 4200] });
   jitter(document.querySelector('[data-viewers]'), { min: 19, max: 64, every: [2200, 3800] });
   seen('h4', 'h5', 'h6', 'h8');
@@ -148,7 +148,8 @@ function wireNewsletter({ fair, reason }) {
       const result = what === 'join' ? 'joined' : 'declined';
       update((s) => { s.newsletter = result; });
       verdict('h3', 'free', result);
-      settle(act, result);
+      // The buttons are replaced by a line of text: move focus to it rather than lose it.
+      settle(act, result).focus({ preventScroll: true });
     });
     return;
   }
@@ -197,11 +198,12 @@ function wireNewsletter({ fair, reason }) {
 function settle(act, result) {
   const done = document.createElement('p');
   done.className = 'done';
-  done.setAttribute('role', 'status');
+  done.tabIndex = -1;
   done.textContent = result === 'joined'
     ? 'Signed up. (This is a demonstration: no address was collected.)'
     : 'No problem. We will not ask again.';
   act.replaceWith(done);
+  return done;
 }
 
 /* ---------- toasts ---------- */

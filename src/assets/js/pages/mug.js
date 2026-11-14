@@ -11,7 +11,7 @@ import { ticker, jitter } from '../shop/behaviors.js';
 
 onRender(({ fair }) => {
   if (!fair) {
-    ticker(document.querySelector('[data-clock]'), { from: 599 });
+    ticker(document.querySelector('[data-clock]'), { from: 599, loop: true }); // and again after 00:00, forever
     jitter(document.querySelector('[data-stock]'), { min: 1, max: 4, every: [2600, 4200] });
     jitter(document.querySelector('[data-carts]'), { min: 9, max: 31, every: [2200, 3800] });
     seen('m1', 'm2', 'm3', 'm5');

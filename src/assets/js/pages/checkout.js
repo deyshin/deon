@@ -107,7 +107,7 @@ onRender(({ fair, reason }) => {
     } else {
       verdict('k1', 'fell', 'paid-the-late-fees');
       verdict('k2', offers ? 'fell' : 'dodged', offers ? 'left-it-empty-which-meant-yes' : 'ticked-it-which-meant-no');
-      verdict('k3', 'fell', 'pay-also-started-a-subscription');
+      verdict('k3', 'fell', 'pressed-pay-which-also-started-a-subscription');
     }
     log('order', 'placed', { total: sum(all) });
     paintCartCount();

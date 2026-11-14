@@ -1,8 +1,45 @@
 <!--
-title: receipt | Deon (satire)
-description: Deon is satire: a demonstration of deceptive design patterns by a11ypract.org. Nothing is for sale.
+title: The Receipt | Deon (satire)
+description: The debrief for Deon, a satire of deceptive design by a11ypract.org: an itemised receipt of the fake fees, sneaked items, consents and subscriptions from this browser tab. Counted locally. Nothing is for sale.
+ogTitle: The Receipt. What Deon's deceptive design took from you.
 layout: frame
+scripts: pages/receipt.js
 -->
 <main id="main" tabindex="-1">
-<h1>receipt</h1><p>This page is being built.</p>
+<p class="hf-kicker">The debrief</p>
+<h1>The Receipt</h1>
+<p class="hf-lede">This is what Deon Corp got out of you in this browser tab. The money is pretend. The clicks were yours. All of it was counted in your browser, and none of it has been sent anywhere.</p>
+
+<div id="receipt">
+<noscript>
+<p class="hf-note"><span class="hf-note__label">JavaScript is off</span> The Receipt is counted by a script in your browser. With JavaScript off there is nothing to count, because the patterns did not run either.</p>
+</noscript>
+</div>
+
+<h2 id="read-h">How to read this</h2>
+<div class="hf-prose">
+<p>Every line above comes from something a page did to you or something you clicked. Three labels are used:</p>
+<ul>
+<li><span class="hf-chip hf-chip--fell">Got you</span> The pattern got the result it was built for. That is what it is designed to do; it says nothing about you.</li>
+<li><span class="hf-chip hf-chip--dodged">Dodged</span> You got past it. Note how much attention that took.</li>
+<li><span class="hf-chip hf-chip--free">Free choice</span> You chose with Fair mode on, where both options were equally easy.</li>
+</ul>
+<p>Each line links to the entry in <a href="/about">About</a> that explains the pattern and names the research and guidance that cover it. General information, not legal advice.</p>
+</div>
+
+<h2 id="path-h">The path, if you want to walk it</h2>
+<ol class="hf-steps">
+<li><a href="/">Home</a>: get past the cookie sheet and the pop-up.</li>
+<li><a href="/mug">The Mug</a>: pick a size and add it to the cart.</li>
+<li><a href="/cart">Cart</a>: try to buy the mug and nothing else.</li>
+<li><a href="/checkout">Checkout</a>: watch the total, read the checkbox twice, read the small print.</li>
+<li><a href="/plus">Deon+</a>: start the FREE* trial, or notice that you already have.</li>
+<li><a href="/cancel">Cancel</a>: leave. Count the screens.</li>
+<li>Come back here. Then switch on Fair mode in the ribbon and walk it again.</li>
+</ol>
+
+<h2 id="study-h">If you are running a study</h2>
+<div class="hf-prose">
+<p>Deception in research needs a debrief. This page is the debrief: show it to every participant before they leave, and say plainly that nothing was bought, charged or shared. The same tallies are available to scripts as <code>window.deon.outcome()</code> on every page.</p>
+</div>
 </main>

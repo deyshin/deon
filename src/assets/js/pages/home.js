@@ -71,9 +71,9 @@ function wireCookies({ fair, reason }) {
     const act = event.target.closest('[data-ck-act]')?.dataset.ckAct;
     if (!act) return;
     if (act === 'accept') {
-      finish('accepted-all', fair ? boxes().length : TOTAL_PARTNERS, 'accept-all', 'fell');
+      finish('accepted-all', fair ? boxes().length : TOTAL_PARTNERS, 'accepted-all', 'fell');
     } else if (act === 'reject') {
-      finish('rejected', 0, 'reject', 'dodged');
+      finish('rejected', 0, fair ? 'rejected-all' : 'found-and-clicked-reject', 'dodged');
     } else if (act === 'manage') {
       layer1.hidden = true;
       layer2.hidden = false;
@@ -104,12 +104,12 @@ function wireCookies({ fair, reason }) {
     } else if (act === 'save') {
       const on = boxes().filter((box) => box.checked).length;
       if (fair) {
-        finish(on ? 'custom' : 'rejected', on, 'save-choices', 'free');
+        finish(on ? 'custom' : 'rejected', on, 'saved-my-own-choices', 'free');
       } else {
         // Partners that were never loaded count as on: they were pre-enabled too.
         const stillOn = on + (TOTAL_PARTNERS - shownPartners);
         update((s) => { s.results.h2 = { v: touched && on === 0 ? 'dodged' : 'fell', how: `${stillOn} partners left on` }; });
-        finish('custom', stillOn, 'save-choices', on === 0 && shownPartners === TOTAL_PARTNERS ? 'dodged' : 'fell');
+        finish('custom', stillOn, 'saved-choices', on === 0 && shownPartners === TOTAL_PARTNERS ? 'dodged' : 'fell');
       }
     }
   });
@@ -189,7 +189,7 @@ function wireNewsletter({ fair, reason }) {
     else if (what === 'close') close('closed', 'dodged', 'found-the-x');
   });
   pop.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') close('closed', 'dodged', 'escape');
+    if (event.key === 'Escape') close('closed', 'dodged', 'pressed-escape');
   });
   popTimer = setTimeout(open, 4000);
 }

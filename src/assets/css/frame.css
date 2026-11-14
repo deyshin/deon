@@ -400,3 +400,15 @@ body { margin: 0; background: var(--hf-paper); }
   .hf-ribbon { position: static; }
   .hf-toggle, .hf-skip, .hf-actions { display: none !important; }
 }
+
+/* ---------- Receipt: raw data ---------- */
+
+.hf-raw { max-width: 760px; margin: 18px 0 0; }
+.hf-raw summary { padding: 4px 0; color: var(--hf-accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hf-raw pre {
+  max-height: 420px; overflow: auto; margin: 8px 0 0; padding: 12px;
+  background: var(--hf-paper-2); border: 1.5px solid var(--hf-edge);
+  font: 13px/1.5 var(--hf-mono); white-space: pre;
+}
+.hf-receipt > .hf-score { margin-top: 14px; }
+.hf-receipt + .hf-legal { margin-top: 20px; }

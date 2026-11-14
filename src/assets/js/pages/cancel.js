@@ -147,7 +147,7 @@ onRender(({ fair, reason }) => {
     } else if (keep) {
       const how = keep.dataset.keep;
       const kept = KEPT[how];
-      verdict(KEY_AT[current], 'fell', how === 'stay' ? 'stayed' : how === 'finish' ? 'pressed-finish' : `took-the-${how}`);
+      verdict(KEY_AT[current], 'fell', { stay: 'stayed', finish: 'pressed-finish', discount: 'took-the-discount', lite: 'switched-to-lite', pause: 'took-the-pause' }[how]);
       update((s) => {
         kept.apply?.(s);
         s.cancel.result = `kept:${how}`;

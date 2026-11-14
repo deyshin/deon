@@ -154,6 +154,7 @@ export function outcome() {
   const verdicts = Object.entries(s.results);
   return {
     version: 1,
+    units: { money: 'cents, in fictional dollars', time: 'seconds', timestamps: 'milliseconds since the epoch' },
     at: new Date(now).toISOString(),
     sessionSeconds: Math.round((now - s.t0) / 1000),
     mode: { xray: flags.get('xray'), fair: fairNow },

@@ -101,9 +101,12 @@ body { margin: 0; background: var(--hf-paper); }
   position: absolute !important; left: 8px; top: 5px; z-index: 2;
   padding: 4px 10px !important;
   background: var(--hf-on-ink); color: var(--hf-ink) !important; font-weight: 700;
-  transform: translateY(-300%);
 }
-.hf-skip:focus { transform: none; }
+/* Hidden by clipping, not by moving it off-screen: it stays hidden wherever the ribbon is. */
+.hf-skip:not(:focus):not(:active) {
+  width: 1px; height: 1px; min-height: 0 !important; margin: -1px; padding: 0 !important;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 
 .hf-ribbon--compact { padding-top: 3px; padding-bottom: 3px; font-size: 12px; }
 .hf-ribbon--compact .hf-toggle, .hf-ribbon--compact a { min-height: 26px; font-size: 12px; }
@@ -393,9 +396,6 @@ body { margin: 0; background: var(--hf-paper); }
 .hf-labnav a:focus-visible { outline: 3px solid var(--hf-accent); outline-offset: 2px; }
 .hf-labnav__state { margin-left: auto; color: var(--hf-ink-2); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hf-skip { transition: transform .12s ease-out; }
-}
 @media (forced-colors: active) {
   .hf-toggle[aria-pressed="true"] { border-width: 3px; }
   .hf-mark { border-color: Highlight; }

@@ -123,7 +123,7 @@ function wireHero({ fair }) {
   ticker(document.querySelector('[data-clock]'), { from: 599 });
   jitter(document.querySelector('[data-stock]'), { min: 1, max: 4, every: [2600, 4200] });
   jitter(document.querySelector('[data-viewers]'), { min: 19, max: 64, every: [2200, 3800] });
-  seen('h4', 'h5', 'h6');
+  seen('h4', 'h5', 'h6', 'h8');
 }
 
 /* ---------- newsletter ---------- */

@@ -73,16 +73,20 @@ scripts: pages/home.js
 <h1 id="hero-h">The last mug you will ever need. <em>Probably.</em></h1>
 <p class="lede">The Deon Mug holds liquids, mostly. Hand-finished by machines. Loved by people we describe as customers.</p>
 <div class="buy" data-twin>
+<div data-k="h4">
 <p class="price"><s><span class="hf-vh">Was </span>$89.99</s> <strong><span class="hf-vh">Now </span>$19.99</strong> <span class="tag">78% off</span></p>
-<p class="pill" data-k="h4">Sale ends in <span class="clock" data-clock>09:59</span></p>
+<p class="pill">Sale ends in <span class="clock" data-clock>09:59</span></p>
+</div>
 <ul class="chips">
 <li class="chip chip--hot" data-k="h5">Only <b data-stock>2</b> left!</li>
 <li class="chip" data-k="h6"><b data-viewers>37</b> people are viewing this</li>
 </ul>
 <p class="buy__go"><a class="b b-cta" href="/mug">Get the Mug</a></p>
 <template>
+<div data-k="h4">
 <p class="price"><strong>$19.99</strong> <span class="plain">plus $4.00 shipping. $23.99 in total, and nothing else.</span></p>
-<p class="plain" data-k="h4">This is the regular price. There is no sale and no deadline.</p>
+<p class="plain">This is the regular price. There is no sale and no deadline.</p>
+</div>
 <ul class="chips chips--calm">
 <li class="chip" data-k="h5">In stock</li>
 </ul>
@@ -116,13 +120,20 @@ scripts: pages/home.js
 </section>
 
 <section class="band band--sand" aria-labelledby="loved-h">
-<div class="wrap split">
-<div>
+<div class="wrap split" data-twin>
+<div data-k="h8">
 <p class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
 <h2 id="loved-h">Rated 5.0 by 12,847 Verified Humans.</h2>
 <p class="band__sub">Every review is checked by our team for enthusiasm.</p>
 </div>
 <a class="b b-ink" href="/mug#reviews">Read the reviews</a>
+<template>
+<div data-k="h8">
+<h2 id="loved-h">No reviews yet.</h2>
+<p class="band__sub">We publish reviews only from people who bought the mug, and nobody has: it is not for sale.</p>
+</div>
+<a class="b b-even" href="/mug#reviews">See the reviews section</a>
+</template>
 </div>
 </section>
 

@@ -43,9 +43,13 @@ specimen: yes
 <p>Earn points on every order. Points cannot be redeemed, transferred or seen.</p>
 </div>
 </div>
-<div class="wrap sh-foot__base">
+<div class="wrap sh-foot__base" data-twin>
 <p>&copy; {{year}} Deon Corp. All rights reserved, including a few of yours.</p>
-<p class="sh-foot__tiny"><a href="/cancel">Membership settings</a></p>
+<p class="sh-foot__tiny"><a href="/cancel" data-k="d2">Membership settings</a></p>
+<template>
+<p>&copy; {{year}} Deon Corp.</p>
+<p><a href="/cancel" data-k="d2">Cancel Deon+ membership</a></p>
+</template>
 </div>
 </footer>
 {{> dee}}

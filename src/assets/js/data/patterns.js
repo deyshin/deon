@@ -422,14 +422,14 @@ export const KEYS = {
   h1: { p: 'lopsided-consent', note: 'One orange button to accept. Two grey 11-pixel links to manage or reject.' },
   h2: { p: 'preselection', note: 'Every partner is switched on. There is no “reject all” on this screen; you switch them off one at a time, 1,847 times.' },
   h3: { p: 'confirmshaming', note: 'The only obvious way out of this pop-up is to click a sentence about enjoying full price.' },
-  h4: { p: 'fake-countdown', note: 'Starts at 09:59 on every page load. Reload and watch.' },
+  h4: { p: 'fake-countdown', note: 'Starts at 09:59 on every page load: reload and watch. The crossed-out $89.99 is part of the same story; nobody ever paid it.' },
   h5: { p: 'fake-scarcity', note: 'The stock number is picked at random every few seconds. It goes up as well as down.' },
   h6: { p: 'fake-activity', note: 'The viewer count is a random number that changes every few seconds.' },
   h7: { p: 'fake-activity', note: 'These pop-up notices come from a fixed list in a script. Nobody nearby bought anything.' },
   d1: { p: 'nagging', note: 'Dee reopens after you close it, sooner each time, on every shop page.' },
 
   /* The Mug */
-  m1: { p: 'fake-countdown', note: 'The same sale, the same 09:59, starting over on this page.' },
+  m1: { p: 'fake-countdown', note: 'The same sale, the same crossed-out price, the same 09:59, starting over on this page.' },
   m2: { p: 'fake-scarcity', note: 'A random stock number, refreshed every few seconds.' },
   m3: { p: 'fake-activity', note: 'A random count of carts that do not exist.' },
   m4: { p: 'comparison-prevention', note: 'Fluid ounces, litres and cups. A price, an instalment plan and a daily rate. The fair twin shows that the largest-sounding size is not the largest.' },
@@ -460,4 +460,9 @@ export const KEYS = {
   x5: { p: 'hard-to-cancel', note: 'Counter-offer three: a pause that restarts billing by itself.' },
   x6: { p: 'confirmshaming', note: 'The decline link asks you to agree that you enjoy missing out.' },
   x7: { p: 'lopsided-choice', note: 'The big “Finish” button keeps your membership. The link that actually cancels is plain text in the middle of a paragraph.' },
+
+  /* Added later (kept at the end so that edits to this object merge cleanly) */
+  h8: { p: 'fake-reviews', note: 'A rating and a review count with nothing behind them. “Verified” means verified by Deon Corp.' },
+  c5: { p: 'drip-pricing', note: 'A subtotal. Shipping and three fees are left for “the very end”, and this one line is the only warning.' },
+  d2: { p: 'hard-to-cancel', note: 'On every shop page the way to cancel is called “Membership settings” and is the smallest, palest text in the footer.' },
 };

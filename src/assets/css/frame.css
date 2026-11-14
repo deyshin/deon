@@ -251,6 +251,7 @@ body { margin: 0; background: var(--hf-paper); }
   font: 700 13px/1 var(--hf-mono); white-space: nowrap;
   cursor: pointer; pointer-events: auto;
 }
+.hf-mark--side .hf-mark__btn { left: auto; right: calc(100% + 3px); top: -3px; }
 .hf-mark__btn:hover { background: var(--hf-accent); }
 .hf-mark__btn:focus-visible {
   outline: 3px solid var(--hf-focus-on-ink); outline-offset: 0;
@@ -377,7 +378,7 @@ body { margin: 0; background: var(--hf-paper); }
 .hf-chip--dodged { background: var(--hf-paper); color: var(--hf-ink); }
 .hf-chip--free { background: var(--hf-paper); color: var(--hf-ink); border-style: dashed; }
 .hf-score { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; padding: 0; list-style: none; }
-.hf-score > li { flex: 1 1 150px; margin: 0; padding: 10px 12px; border: 1.5px solid var(--hf-edge); }
+.hf-score > li { flex: 1 1 120px; margin: 0; padding: 10px 12px; border: 1.5px solid var(--hf-edge); }
 .hf-score b { display: block; font: 700 30px/1.1 var(--hf-mono); }
 .hf-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
 .hf-empty { max-width: 62ch; margin: 24px 0; padding: 20px; border: 2px dashed var(--hf-edge); }

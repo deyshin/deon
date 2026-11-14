@@ -225,9 +225,24 @@ function place(item) {
     left += scrollX;
     top += scrollY;
   }
-  const box = `${Math.round(left)},${Math.round(top)},${Math.round(width)},${Math.round(height)}`;
+  // Where there is room, the number hangs beside the outline instead of on its corner,
+  // so it does not sit on top of the thing it points at (a checkbox, a small link).
+  // "Room" means: space to the left, and no other marked element in that space.
+  item.rect = rect;
+  const badge = item.markBtn.offsetWidth;
+  let side = rect.left - pad >= badge + 10;
+  if (side) {
+    const x1 = rect.left - pad - 3 - badge;
+    const x2 = rect.left - pad - 3;
+    const y1 = rect.top - pad - 3;
+    const y2 = y1 + 28;
+    side = !items.some((other) => other !== item && other.shown && other.rect &&
+      other.rect.right > x1 && other.rect.left < x2 && other.rect.bottom > y1 && other.rect.top < y2);
+  }
+  const box = `${Math.round(left)},${Math.round(top)},${Math.round(width)},${Math.round(height)},${side}`;
   if (box === item.box) return;
   item.box = box;
+  item.mark.classList.toggle('hf-mark--side', side);
   const s = item.mark.style;
   s.left = `${Math.round(left)}px`;
   s.top = `${Math.round(top)}px`;

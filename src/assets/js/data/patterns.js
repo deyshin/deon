@@ -584,6 +584,11 @@ export const KEYS = {
   z4: { p: 'nagging', note: 'This box opens by itself and comes back fifteen seconds after you close it.' },
   z5: { p: 'confirmshaming', note: 'Saying no means clicking a sentence about preferring not to know things.' },
 
+  /* Lab 12 to 14 */
+  o1: { p: 'disguised-ads', note: 'Two adverts. The words that say so are 9 pixels tall and pale.' },
+  o2: { p: 'nagging', note: 'Close it and it is back six seconds later, whatever you answered.' },
+  o3: { p: 'autoplay', note: 'Eight seconds, then the next episode, and the one after that.' },
+
   /* Lab controls: honest pages that look suspicious */
   u1: { ok: true, name: 'Honest: marketing box left empty', why: 'It mentions a newsletter, and it is unchecked. You opt in or you do not.' },
   u2: { ok: true, name: 'Honest: a harmless default', why: 'Checked, but it only remembers your cart on this device.' },
@@ -596,6 +601,9 @@ export const KEYS = {
   y2: { ok: true, name: 'Honest: a readable “No thanks” link', why: 'A link, not a button, but at the same text size and full contrast.' },
   y3: { ok: true, name: 'Honest: equal refund rows', why: 'Each method is a row of the same size. The grey row is switched off, and says why.' },
   y4: { ok: true, name: 'Honest: Remove and Keep', why: 'The risky action is the filled button; the safe one is outlined and just as large.' },
+  y5: { ok: true, name: 'Honest: a labelled advert', why: '“Advertisement”, at 14 pixels and full contrast, in front of the advert.' },
+  y6: { ok: true, name: 'Honest: a box that stays closed', why: 'It asks once. Either answer closes it for good.' },
+  y7: { ok: true, name: 'Honest: a schedule', why: '“Next episode in 3 days” is a date, not a clock. Nothing starts by itself.' },
   w1: { ok: true, name: 'Honest: a real deadline', why: 'It counts down to midnight UTC. Reload and it has moved on by exactly the time that passed.' },
 
   /* ---- The funnel ---- */

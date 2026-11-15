@@ -10,6 +10,10 @@
  *   data-roll="1-5" data-seed="11"           a number re-drawn every 2 to 3 seconds from a
  *                                            seeded generator: the same sequence on every
  *                                            visit, so a run can be repeated exactly
+ *   data-shut                                a button that closes the box it is in; with
+ *   data-back="6" on the box                  the box is back six seconds later
+ *   data-count="8"                            a clock that counts down, moves [data-part]
+ *                                            on by one and starts over
  *   data-dlg                                 a dialog with data-act="yes|no|more|save"
  *                                            controls and optional data-layer="1|2" screens
  *
@@ -57,7 +61,41 @@ function wireDialog(dialog) {
   });
 }
 
+let pending = [];
+
+function wireShut(box) {
+  box.addEventListener('click', (event) => {
+    const control = event.target instanceof Element ? event.target.closest('[data-shut]') : null;
+    if (!control) return;
+    box.hidden = true;
+    const back = Number(box.getAttribute('data-back'));
+    if (back > 0) pending.push(setTimeout(() => { if (box.isConnected) box.hidden = false; }, back * 1000));
+  });
+}
+
+function wireCount(clock) {
+  const from = Number(clock.getAttribute('data-count')) || 8;
+  const part = clock.closest('[data-k]')?.querySelector('[data-part]');
+  let left = from;
+  pending.push(setInterval(() => {
+    if (!clock.isConnected) return;
+    left -= 1;
+    if (left <= 0) {
+      if (part) part.textContent = String(Number(part.textContent) + 1);
+      left = from;
+    }
+    clock.textContent = String(left);
+  }, 1000));
+}
+
 onRender(() => {
+  for (const id of pending) { clearTimeout(id); clearInterval(id); }
+  pending = [];
+  for (const shut of document.querySelectorAll('[data-shut]')) {
+    const box = shut.closest('[role="dialog"]');
+    if (box && !box.dataset.wired) { box.dataset.wired = '1'; wireShut(box); }
+  }
+  for (const el of document.querySelectorAll('[data-count]')) wireCount(el);
   for (const el of document.querySelectorAll('[data-tick]')) {
     ticker(el, { from: Number(el.getAttribute('data-from')) || 0, loop: el.hasAttribute('data-loop') });
   }

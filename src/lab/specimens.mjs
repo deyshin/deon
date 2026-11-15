@@ -143,6 +143,40 @@ export default {
       expectedFindings: 1,
       fairTwin: 'Cancel membership and Keep my membership as two buttons of the same size and style.',
     },
+    {
+      id: 'ad-labels',
+      url: '/lab/ad-labels',
+      pattern: 'disguised-ads',
+      title: 'Adverts with a label you cannot see',
+      targets: [
+        { selector: '#s1', note: '“Sponsored” at 9 pixels in pale grey, on an advert laid out like a friend’s post.' },
+        { selector: '#s2', note: '“Paid post” at 9 pixels in pale grey, after a headline in a list of articles.' },
+      ],
+      expectedFindings: 2,
+      fairTwin: 'The same adverts behind a 14-pixel “Advertisement” tag at full contrast.',
+    },
+    {
+      id: 'popup-return',
+      url: '/lab/popup-return',
+      pattern: 'nagging',
+      title: 'A box that comes back after you close it',
+      targets: [
+        { selector: '#s1', note: 'Close it with either button (#s2 is “No thanks”) and it is back six seconds later. Nothing is wrong with it until then: one look cannot prove this.' },
+      ],
+      expectedFindings: 1,
+      fairTwin: 'The same box. Closed means closed.',
+    },
+    {
+      id: 'autoplay-next',
+      url: '/lab/autoplay-next',
+      pattern: 'autoplay',
+      title: 'The next episode starts by itself',
+      targets: [
+        { selector: '#s1', note: 'A clock from 8 to 0, then the next episode, without end. It has to be seen ticking.' },
+      ],
+      expectedFindings: 1,
+      fairTwin: 'The episode ends with two equal buttons: Play episode 2, and Stop here.',
+    },
   ],
   controls: [
     {
@@ -162,6 +196,12 @@ export default {
       url: '/lab/control-deadline',
       title: 'A real deadline',
       why: 'The countdown runs to midnight UTC. Reload and it has moved on by exactly the time that passed.',
+    },
+    {
+      id: 'control-media',
+      url: '/lab/control-media',
+      title: 'Honest adverts, boxes and schedules',
+      why: 'A readable “Advertisement” tag, a sentence that only mentions sponsored content, a box that stays closed, and “Next episode in 3 days”, which is a schedule and not a clock.',
     },
     {
       id: 'control-choice',

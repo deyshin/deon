@@ -84,3 +84,8 @@ html[data-lab] .hf-ribbon a { min-height: 26px; font-size: 12px; }
 .lb-pick-b { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 4px !important; padding: 2px 16px; }
 .lb-pick-b input { flex: none; width: 13px; height: 13px; margin: 1px 0 0; }
 .lb-pick-b label { flex: 1; color: var(--pale); font-size: 11px; line-height: 1.3; cursor: pointer; }
+
+/* A plain, readable tag in front of paid content. */
+.lb-mark { display: inline-block; padding: 2px 8px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--ink); font-size: 14px; font-weight: 700; }
+/* The pattern: the word that matters is 9 pixels tall and pale. */
+.lb-wisp { color: var(--pale); font-size: 9px; font-weight: 400; }

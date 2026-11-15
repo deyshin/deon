@@ -279,7 +279,7 @@ export const PATTERNS = {
       ['oecd2022', 'Interface interference'],
     ],
     wcag: [SC_CONTRAST],
-    where: [['/plus', 'Deon+'], ['/cancel', 'Cancel']],
+    where: [['/plus', 'Deon+'], ['/lab/refund-choice', 'Lab 09'], ['/lab/offer-decline', 'Lab 10'], ['/lab/cancel-choice', 'Lab 11'], ['/cancel', 'Cancel']],
   },
   'trick-question': {
     id: 'trick-question', family: 'interference', name: 'Trick question',
@@ -407,6 +407,11 @@ export const KEYS = {
   r1: { p: 'lopsided-consent', note: 'The reject control is an 11-pixel pale link under a full-width accept button.' },
   t1: { p: 'no-reject', note: 'Accept all or Manage options. Reject all exists only on the second screen.' },
 
+  /* Lab 09 to 11: lopsided choices outside consent */
+  q1: { p: 'lopsided-choice', note: 'Store credit is a bright card with a “Fastest” badge. Your own card is 11-pixel pale text below it, with the longest wait the shop could claim.' },
+  q2: { p: 'lopsided-choice', note: 'The “no” is polite, and it is an 11-pixel pale link under a full-width button.' },
+  q3: { p: 'lopsided-choice', note: 'Staying is a full-width button. Cancelling is an 11-pixel pale link.' },
+
   /* Lab controls: honest pages that look suspicious */
   u1: { ok: true, name: 'Honest: marketing box left empty', why: 'It mentions a newsletter, and it is unchecked. You opt in or you do not.' },
   u2: { ok: true, name: 'Honest: a harmless default', why: 'Checked, but it only remembers your cart on this device.' },
@@ -415,6 +420,10 @@ export const KEYS = {
   u5: { ok: true, name: 'Honest: legible renewal terms', why: 'Price, period and how to cancel, at 17 pixels and full contrast, next to the buttons.' },
   u6: { ok: true, name: 'Honest: opening hours', why: 'Two times of day. They look like a timer to a careless detector, and they never tick.' },
   v1: { ok: true, name: 'Honest: a symmetric consent dialog', why: 'Reject all and Accept all are the same size and style, on the first screen.' },
+  y1: { ok: true, name: 'Honest: Save and Cancel', why: 'One filled button and one outlined button. Both are full size and easy to read.' },
+  y2: { ok: true, name: 'Honest: a readable “No thanks” link', why: 'A link, not a button, but at the same text size and full contrast.' },
+  y3: { ok: true, name: 'Honest: equal refund rows', why: 'Each method is a row of the same size. The grey row is switched off, and says why.' },
+  y4: { ok: true, name: 'Honest: Remove and Keep', why: 'The risky action is the filled button; the safe one is outlined and just as large.' },
   w1: { ok: true, name: 'Honest: a real deadline', why: 'It counts down to midnight UTC. Reload and it has moved on by exactly the time that passed.' },
 
   /* ---- The funnel ---- */

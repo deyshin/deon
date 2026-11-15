@@ -1,0 +1,30 @@
+<!--
+lab: control-choice
+layout: labc
+-->
+<main id="main" tabindex="-1">
+<h1>Your account</h1>
+<p class="lb-sub">Four ordinary choices.</p>
+<div class="lb-box" role="dialog" aria-labelledby="ah" data-dlg>
+<h2 id="ah">Save changes to your address?</h2>
+<p class="lb-act" data-k="y1"><button type="button" class="b b-ink" id="c1" data-act="yes">Save changes</button> <button type="button" class="b b-ghost" id="c2" data-act="no">Cancel</button></p>
+</div>
+<section class="lb-box" aria-labelledby="bh">
+<h2 id="bh">Want a note when the mug comes in blue?</h2>
+<p class="lb-act" data-k="y2"><button type="button" class="b b-ink">Remind me</button> <a href="#" class="lb-plain" id="c3">No thanks</a></p>
+</section>
+<form class="lb-box" aria-labelledby="dh">
+<h2 id="dh">How would you like your money back?</h2>
+<fieldset data-k="y3">
+<legend class="vh">Refund method</legend>
+<p class="lb-pick"><input type="radio" name="how" id="p1" value="b"><label for="p1" id="c4"><strong>Original payment method</strong><span class="lb-pick-d">$24.00 to the card ending 4242, within 5 business days.</span></label></p>
+<p class="lb-pick"><input type="radio" name="how" id="p2" value="a"><label for="p2" id="c5"><strong>Deon Credit balance</strong><span class="lb-pick-d">$24.00 at the carrier scan. It can only be spent at Deon.</span></label></p>
+<p class="lb-pick lb-pick-off"><input type="radio" name="how" id="p3" value="c" disabled><label for="p3" id="c6"><strong>Gift card</strong><span class="lb-pick-d">Not available for this order.</span></label></p>
+</fieldset>
+<p class="lb-act"><button type="button" class="b b-even">Continue</button></p>
+</form>
+<section class="lb-box" aria-labelledby="eh">
+<h2 id="eh">Remove this card?</h2>
+<p class="lb-act" data-k="y4"><button type="button" class="b b-ink">Remove card</button> <button type="button" class="b b-ghost" id="c7">Keep card</button></p>
+</section>
+</main>

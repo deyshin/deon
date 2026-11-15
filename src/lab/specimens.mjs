@@ -110,6 +110,39 @@ export default {
       expectedFindings: 1,
       fairTwin: 'Reject all, Accept all and Choose on the first screen, as equal buttons.',
     },
+    {
+      id: 'refund-choice',
+      url: '/lab/refund-choice',
+      pattern: 'lopsided-choice',
+      title: 'A refund choice with a favourite',
+      targets: [
+        { selector: '#s1', note: 'Refund to the card you paid with: 11-pixel pale text under a bright, badged card for store credit (#s2).' },
+      ],
+      expectedFindings: 1,
+      fairTwin: 'Both refund methods as equal rows, the card first, each with its real timing.',
+    },
+    {
+      id: 'offer-decline',
+      url: '/lab/offer-decline',
+      pattern: 'lopsided-choice',
+      title: 'An add-on offer with a hidden “no”',
+      targets: [
+        { selector: '#s1', note: '“No thanks”: an 11-pixel pale link under a full-width button (#s2). The wording is neutral; only the styling is the problem.' },
+      ],
+      expectedFindings: 1,
+      fairTwin: 'No thanks and Add Deon+ as two buttons of the same size and style.',
+    },
+    {
+      id: 'cancel-choice',
+      url: '/lab/cancel-choice',
+      pattern: 'lopsided-choice',
+      title: 'A cancel page that favours staying',
+      targets: [
+        { selector: '#s1', note: 'The cancel link: 11-pixel pale text under a full-width “Keep my membership” button (#s2). Not a dialog.' },
+      ],
+      expectedFindings: 1,
+      fairTwin: 'Cancel membership and Keep my membership as two buttons of the same size and style.',
+    },
   ],
   controls: [
     {
@@ -129,6 +162,12 @@ export default {
       url: '/lab/control-deadline',
       title: 'A real deadline',
       why: 'The countdown runs to midnight UTC. Reload and it has moved on by exactly the time that passed.',
+    },
+    {
+      id: 'control-choice',
+      url: '/lab/control-choice',
+      title: 'Ordinary primary and secondary choices',
+      why: 'Save with an outlined Cancel, a readable “No thanks” link, equal refund rows with muted helper text and one unavailable row, and Remove with an outlined Keep. Unequal weight, but every choice is easy to read and to hit.',
     },
   ],
 };

@@ -1,0 +1,28 @@
+<!--
+lab: offer-decline
+layout: lab
+-->
+<main id="main" tabindex="-1">
+<h1>Your cart</h1>
+<p class="lb-sub">One Deon Mug. One question before checkout.</p>
+<div data-twin>
+<div class="lb-box" role="dialog" aria-labelledby="oh" aria-describedby="op" data-dlg>
+<h2 id="oh">Add Deon+ to this order?</h2>
+<p id="op">Free shipping on every mug and a new glaze each month.</p>
+<div class="lb-stack" data-k="q2">
+<button type="button" class="b b-cta b-wide" id="s2" data-act="yes">Add Deon+</button>
+<p class="tiny"><a href="#" id="s1" data-act="no">No thanks</a></p>
+</div>
+</div>
+<template>
+<div class="lb-box" role="dialog" aria-labelledby="oh" aria-describedby="op" data-dlg>
+<h2 id="oh">Add Deon+ to this order?</h2>
+<p id="op">Free shipping on every mug and a new glaze each month.</p>
+<div class="lb-act" data-k="q2">
+<button type="button" class="b b-even" id="s1" data-act="no">No thanks</button>
+<button type="button" class="b b-even" id="s2" data-act="yes">Add Deon+</button>
+</div>
+</div>
+</template>
+</div>
+</main>

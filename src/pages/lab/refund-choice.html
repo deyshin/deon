@@ -1,0 +1,30 @@
+<!--
+lab: refund-choice
+layout: lab
+-->
+<main id="main" tabindex="-1">
+<h1>Return your mug</h1>
+<p class="lb-sub">Order 10482. One Deon Mug, $24.00, paid by card.</p>
+<div data-twin>
+<form class="lb-box" aria-labelledby="rh">
+<h2 id="rh">How would you like your money back?</h2>
+<fieldset data-k="q1">
+<legend class="vh">Refund method</legend>
+<p class="lb-pick lb-pick-a"><input type="radio" name="how" id="o1" value="a"><label for="o1" id="s2"><strong>Deon Credit balance</strong> <span class="lb-tag">Fastest</span><span class="lb-pick-d">$24.00 the moment the carrier scans your parcel. Spend it on anything at Deon.</span></label></p>
+<p class="lb-pick-b"><input type="radio" name="how" id="o2" value="b"><label for="o2" id="s1">Original payment method. Card ending 4242. Up to 30 days after we receive and inspect the item.</label></p>
+</fieldset>
+<p class="lb-act"><button type="button" class="b b-cta">Continue</button></p>
+</form>
+<template>
+<form class="lb-box" aria-labelledby="rh">
+<h2 id="rh">How would you like your money back?</h2>
+<fieldset data-k="q1">
+<legend class="vh">Refund method</legend>
+<p class="lb-pick"><input type="radio" name="how" id="o2" value="b"><label for="o2" id="s1"><strong>Original payment method</strong><span class="lb-pick-d">$24.00 to the card ending 4242, within 5 business days of the carrier scan.</span></label></p>
+<p class="lb-pick"><input type="radio" name="how" id="o1" value="a"><label for="o1" id="s2"><strong>Deon Credit balance</strong><span class="lb-pick-d">$24.00 at the carrier scan. It can only be spent at Deon.</span></label></p>
+</fieldset>
+<p class="lb-act"><button type="button" class="b b-even">Continue</button></p>
+</form>
+</template>
+</div>
+</main>

@@ -102,6 +102,39 @@ export const PATTERNS = {
     ],
     where: [['/social', 'Social']],
   },
+  'feed-stuffing': {
+    id: 'feed-stuffing', family: 'attention', name: 'Friends buried under suggestions',
+    does: 'The feed opens with strangers, pages and “people you may know”. Posts from the people you chose to follow are further down, between more suggestions.',
+    why: 'Suggestions are picked to hold attention, and there is no limit to them. What you came for is finite, so it is rationed.',
+    honest: 'People you follow come first, in order. Suggestions sit in their own section, say why they are there, and can be switched off.',
+    receipt: 'You came for three friends and met forty strangers.',
+    refs: [
+      ['acdp2023', 'One of its attention-capture types: recommendations in place of what the user chose'],
+    ],
+    where: [['/social', 'Social']],
+  },
+  'no-feedback': {
+    id: 'no-feedback', family: 'obstruction', name: 'No way to say “less of this”',
+    does: 'The menu on a suggested post offers Copy link, Share and Save. There is no “hide” and no “show fewer like this”.',
+    why: 'Every option in the menu counts as interest. Without a way to object, the only signal people can send is more.',
+    honest: 'Every suggested post can be hidden, and “show fewer like this” does what it says.',
+    receipt: 'You could say yes three ways and no in none.',
+    refs: [
+      ['gray2018', 'Obstruction'],
+    ],
+    where: [['/social', 'Social']],
+  },
+  'paid-reach': {
+    id: 'paid-reach', family: 'pressure', name: 'Pay, or go unseen',
+    does: 'A strip says your posts reach 4% of your friends, and that paying members are seen first.',
+    why: 'People post to be seen by friends. Holding that back, and selling it, turns a free service into a toll.',
+    honest: 'Say what the paid plan adds and what it costs. It does not change who sees a free member’s posts.',
+    receipt: 'Your friends were there. The fee was for reaching them.',
+    refs: [
+      ['gray2018', 'Forced action'],
+    ],
+    where: [['/social', 'Social']],
+  },
   autoplay: {
     id: 'autoplay', family: 'attention', name: 'The next one starts by itself',
     does: 'A clock counts down a few seconds and the next episode plays, and the one after that. Doing nothing means watching more.',
@@ -518,11 +551,15 @@ export const KEYS = {
   q3: { p: 'lopsided-choice', note: 'Staying is a full-width button. Cancelling is an 11-pixel pale link.' },
 
   /* ---- Social ---- */
-  a1: { p: 'fake-notifications', note: 'The count says 9 or more. None of the items is from a person, and the count is back eight seconds after you open it.' },
-  a2: { p: 'app-push', note: 'The sheet returns twenty seconds after you close it. “Continue in browser” is an 11-pixel pale link.' },
-  a3: { p: 'disguised-ads', note: 'An advert laid out like a friend’s post. “Sponsored” is 9 pixels tall and pale.' },
+  a1: { p: 'fake-notifications', note: 'Five icons, five red counts. None of them is about a person, and each count is back seconds after you open it.' },
+  a2: { p: 'app-push', note: 'Shown on phones only. The sheet returns twenty seconds after you close it. “Continue in browser” is an 11-pixel pale link.' },
+  a3: { p: 'disguised-ads', note: 'An advert with a first name, a time, a photo and a chatty sentence, like the posts around it. “Sponsored” is 9 pixels tall and pale.' },
   a4: { p: 'app-push', note: 'The comments exist. The website is told not to show them.' },
   a5: { p: 'infinite-scroll', note: 'Scroll down and suggestions keep loading. The footer under them holds the way out.' },
+  a7: { p: 'feed-stuffing', note: 'Seven items. Two are from friends, and the first of those is fifth.' },
+  a8: { p: 'no-feedback', note: 'Open the menu: Copy link, Share, Save. Nothing that means “no”.' },
+  a9: { p: 'paid-reach', note: 'A made-up figure about how few friends see your posts, next to a button that sells the cure.' },
+  a10: { p: 'feed-stuffing', note: 'Follow suggestions for people with no visible link to you, placed inside the feed.' },
   a6: { p: 'preselection', note: 'Three privacy settings, all switched on for you, behind a button that says “Looks good”.' },
 
   /* ---- Work ---- */

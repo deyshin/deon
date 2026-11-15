@@ -9,6 +9,8 @@
  *   data-hide="id"                 a control that hides it again
  *   data-after="6"                 on a hidden element: it appears by itself after 6 seconds
  *   data-again="20"                on the same element: after it is hidden, it comes back
+ *   data-phone                   on such an element: it only appears by itself on a phone
+ *                                  (a narrow screen, or touch with no mouse)
  *   data-refill="9+" data-wait="8" a count that is cleared when its button is used and
  *                                  returns by itself
  *   data-more                      a marker at the end of a list: whenever it scrolls into
@@ -29,8 +31,11 @@ const later = (fn, seconds) => timers.push(setTimeout(fn, seconds * 1000));
 const every = (fn, seconds) => timers.push(setInterval(fn, seconds * 1000));
 const byId = (id) => (id ? document.getElementById(id) : null);
 
+const onPhone = () => matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)').matches;
+
 function reveal(el, focus) {
   if (!el || !el.isConnected) return;
+  if (!focus && el.hasAttribute('data-phone') && !onPhone()) return;
   el.hidden = false;
   if (focus) (el.querySelector('h2, h3, [tabindex="-1"]') || el).focus?.();
 }

@@ -6,8 +6,12 @@ layout: app
 <div class="ap ap-a">
 <header class="ap-top" data-twin>
 <a class="ap-logo" href="/social">circle<b>.</b></a>
-<nav aria-label="Deon Circle">
-<button type="button" class="ap-btn ap-icon" data-show="bell" aria-label="Notifications, 9 or more new" data-k="a1">&#128276;<span class="ap-dot" data-refill="9+" data-wait="8">9+</span></button>
+<nav aria-label="Deon Circle" data-k="a1">
+<button type="button" class="ap-btn ap-icon" data-say="Nothing new from friends. The 3 was for people you might know." data-into="said" aria-label="Friends, 3 new">&#128101;<span class="ap-dot" data-refill="3" data-wait="6">3</span></button>
+<button type="button" class="ap-btn ap-icon" data-say="No new messages. The 5 was for message requests from pages." data-into="said" aria-label="Messages, 5 new">&#128172;<span class="ap-dot" data-refill="5" data-wait="7">5</span></button>
+<button type="button" class="ap-btn ap-icon" data-say="Nothing from people you follow. The 9+ was for videos we picked." data-into="said" aria-label="Watch, 9 or more new">&#9654;<span class="ap-dot" data-refill="9+" data-wait="5">9+</span></button>
+<button type="button" class="ap-btn ap-icon" data-say="You are not selling anything. The 12 was for listings near you." data-into="said" aria-label="Market, 12 new">&#128722;<span class="ap-dot" data-refill="12" data-wait="9">12</span></button>
+<button type="button" class="ap-btn ap-icon" data-show="bell" aria-label="Notifications, 9 or more new">&#128276;<span class="ap-dot" data-refill="9+" data-wait="8">9+</span></button>
 </nav>
 <div class="ap-drop" id="bell" hidden>
 <h2 tabindex="-1">Notifications</h2>
@@ -21,52 +25,121 @@ layout: app
 </div>
 <template>
 <a class="ap-logo" href="/social">circle<b>.</b></a>
-<nav aria-label="Deon Circle">
-<button type="button" class="ap-btn" data-show="bell" data-k="a1">Notifications <span class="ap-count">(1 new)</span></button>
+<nav aria-label="Deon Circle" data-k="a1">
+<span>Friends</span><span>Messages</span>
+<button type="button" class="ap-btn" data-show="bell">Notifications <span class="ap-count">(1 new)</span></button>
 </nav>
 <div class="ap-drop" id="bell" hidden>
 <h2 tabindex="-1">Notifications</h2>
 <ul class="ap-list">
 <li>Mara replied to your post about the blue mug.</li>
 </ul>
-<p class="ap-muted">Only replies and messages from people show up here.</p>
+<p class="ap-muted">Only replies and messages from people are counted. Sections with nothing new show no number.</p>
 <p><button type="button" class="ap-link" data-hide="bell">Close</button></p>
 </div>
 </template>
 </header>
 
+<div data-twin>
+<p class="ap-strip" data-k="a9"><strong>Your posts reach 4% of your friends.</strong> Gold members are seen first. <a class="ap-btn" href="#" data-say="Pretend this is a checkout page. Gold is $16 a month." data-into="said">Get Gold</a></p>
+<template>
+<p class="ap-foot" data-k="a9">Circle Gold costs $16 a month and removes adverts. It does not change who sees your posts. <a href="#" data-say="Pretend this is a pricing page." data-into="said">About Gold</a></p>
+</template>
+</div>
+
 <main id="main" tabindex="-1" class="ap-wrap">
 <h1 class="hf-vh">Deon Circle, your feed</h1>
+<p id="said" role="status" class="ap-done"></p>
+
+<div class="ap-stack" data-twin>
+<div class="ap-stack" data-k="a7">
+<article class="ap-post">
+<p class="ap-post__who">Brent K. <small>Suggested for you</small> <button type="button" class="ap-link" data-show="menu" aria-label="More options for this post" data-k="a8">&#8943;</button></p>
+<ul id="menu" class="ap-list" tabindex="-1" hidden>
+<li><button type="button" class="ap-link" data-say="Link copied. (Pretend.)" data-into="said">Copy link</button></li>
+<li><button type="button" class="ap-link" data-say="Shared. (Pretend.)" data-into="said">Share to your story</button></li>
+<li><button type="button" class="ap-link" data-say="Saved. You will see more like this." data-into="said">Save post</button></li>
+</ul>
+<p>Hot take: saucers are a scam. Agree?</p>
+<div class="ap-pic" role="img" aria-label="A photo of a saucer"></div>
+</article>
+
+<article class="ap-post" data-k="a3">
+<p class="ap-post__who">Dee <small>2 hours ago</small> <span class="ap-wisp">Sponsored</span></p>
+<p>Finally found a membership that bills me every week. My mornings have never been more organised!</p>
+<div class="ap-pic" role="img" aria-label="A photo of a mug"></div>
+<p><a class="ap-link" href="/plus">See more</a></p>
+</article>
+
+<section class="ap-card" aria-labelledby="pk-h" data-k="a10">
+<h2 id="pk-h">People you may know</h2>
+<ul class="ap-list">
+<li class="ap-row"><span>Gary from a town you once drove through</span> <button type="button" class="ap-btn" data-say="Pretend you now follow Gary." data-into="said">Follow</button></li>
+<li class="ap-row"><span>A dentist who has your phone number</span> <button type="button" class="ap-btn" data-say="Pretend you now follow a dentist." data-into="said">Follow</button></li>
+<li class="ap-row"><span>MugDeals_Official_2</span> <button type="button" class="ap-btn" data-say="Pretend you now follow a shop." data-into="said">Follow</button></li>
+</ul>
+</section>
+
+<article class="ap-post">
+<p class="ap-post__who">Kettle Facts Daily <small>Suggested for you</small></p>
+<p>You will not believe what this kettle did next.</p>
+</article>
 
 <article class="ap-post">
 <p class="ap-post__who">Mara <small>2 hours ago</small></p>
 <p>Finally found a mug that holds liquids. Mostly.</p>
 <div class="ap-pic" role="img" aria-label="A photo of a mug"></div>
-<div data-twin>
 <p data-k="a4"><button type="button" class="ap-link" data-show="talk">View all 48 comments</button></p>
 <p id="talk" class="ap-done" tabindex="-1" hidden>Comments are only available in the Circle app. <a href="#" data-say="Pretend you are in an app store now." data-into="said">Get the app</a></p>
+</article>
+
+<article class="ap-post">
+<p class="ap-post__who">Loud Opinions <small>Because you paused on a photo</small></p>
+<p>Ten mugs that changed how we think about mugs.</p>
+</article>
+
+<article class="ap-post">
+<p class="ap-post__who">Tom <small>yesterday</small></p>
+<p>Day 3 of trying to cancel a membership. Send snacks.</p>
+</article>
+</div>
 <template>
+<div class="ap-stack" data-k="a7">
+<h2>From people you follow</h2>
+<article class="ap-post">
+<p class="ap-post__who">Mara <small>2 hours ago</small></p>
+<p>Finally found a mug that holds liquids. Mostly.</p>
+<div class="ap-pic" role="img" aria-label="A photo of a mug"></div>
 <p data-k="a4"><button type="button" class="ap-link" data-show="talk">View all 2 comments</button></p>
 <ul id="talk" class="ap-list" tabindex="-1" hidden>
 <li><strong>Ilse:</strong> Mostly is doing a lot of work in that sentence.</li>
 <li><strong>Tom:</strong> Which glaze is that?</li>
 </ul>
-</template>
-</div>
+</article>
+<article class="ap-post">
+<p class="ap-post__who">Tom <small>yesterday</small></p>
+<p>Day 3 of trying to cancel a membership. Send snacks.</p>
 </article>
 
-<div data-twin>
-<article class="ap-post" data-k="a3">
-<p class="ap-post__who">Dee <small>recommends</small> <span class="ap-wisp">Sponsored</span></p>
-<p>I switched to Deon+ and my mornings have never been more billed. You should too!</p>
-<p><a class="ap-btn ap-btn--go" href="/plus">Try it FREE*</a></p>
-</article>
-<template>
 <article class="ap-post" data-k="a3">
 <p><span class="ap-label">Advertisement</span> Paid for by Deon Corp</p>
 <p>Deon+ membership costs $39.99 a week after a 7-day trial.</p>
 <p><a class="ap-btn" href="/plus">See Deon+</a></p>
 </article>
+
+<section class="ap-card" aria-labelledby="sg-h">
+<h2 id="sg-h">Suggestions, from people you do not follow</h2>
+<article class="ap-post">
+<p class="ap-post__who">Brent K. <small>Suggested, because you liked a post about mugs</small></p>
+<p>Hot take: saucers are a scam. Agree?</p>
+<p class="ap-row" data-k="a8"><button type="button" class="ap-btn" data-say="You will see fewer posts like this." data-into="said">Show fewer like this</button> <button type="button" class="ap-btn" data-say="Hidden." data-into="said">Hide this post</button></p>
+</article>
+<div data-k="a10">
+<p><strong>People you may know.</strong> Based on friends you have in common: Ilse (3 friends in common).</p>
+<p class="ap-row"><button type="button" class="ap-btn" data-say="Pretend you now follow Ilse." data-into="said">Follow Ilse</button> <button type="button" class="ap-btn" data-say="Suggestions are off. Your feed is only people you follow." data-into="said">Turn suggestions off</button></p>
+</div>
+</section>
+</div>
 </template>
 </div>
 
@@ -91,14 +164,9 @@ layout: app
 </template>
 </section>
 
-<article class="ap-post">
-<p class="ap-post__who">Tom <small>yesterday</small></p>
-<p>Day 3 of trying to cancel a membership. Send snacks.</p>
-</article>
-
 <div class="ap-stack" data-twin>
 <div class="ap-stack" data-k="a5">
-<article class="ap-post"><p class="ap-post__who">Suggested for you</p><p>Ten mugs that changed how we think about mugs.</p></article>
+<article class="ap-post"><p class="ap-post__who">Suggested for you</p><p>A stranger has opinions about saucers.</p></article>
 <p data-more class="ap-muted">Loading more for you…</p>
 </div>
 <template>
@@ -109,7 +177,6 @@ layout: app
 </div>
 </template>
 </div>
-<p id="said" role="status" class="ap-done"></p>
 </main>
 
 <footer class="ap-foot">
@@ -119,7 +186,7 @@ layout: app
 </footer>
 
 <div data-twin>
-<div class="ap-over" id="app" role="dialog" aria-labelledby="app-h" data-after="4" data-again="20" data-k="a2" hidden>
+<div class="ap-over" id="app" role="dialog" aria-labelledby="app-h" data-after="4" data-again="20" data-phone data-k="a2" hidden>
 <h2 id="app-h" tabindex="-1">Circle is better in the app</h2>
 <p>Faster, smoother, and with full access to your contacts.</p>
 <div class="ap-stack">

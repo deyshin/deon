@@ -1,0 +1,134 @@
+<!--
+title: Deon Circle. Everyone you know, and several you do not | Deon (satire)
+description: The social network of Deon, a fake company built by a11ypract.org to demonstrate deceptive design: notification counts that are never zero, a feed with no end, adverts dressed as posts and a website that keeps sending you to the app. Nothing is real.
+layout: app
+-->
+<div class="ap ap-a">
+<header class="ap-top" data-twin>
+<a class="ap-logo" href="/social">circle<b>.</b></a>
+<nav aria-label="Deon Circle">
+<button type="button" class="ap-btn ap-icon" data-show="bell" aria-label="Notifications, 9 or more new" data-k="a1">&#128276;<span class="ap-dot" data-refill="9+" data-wait="8">9+</span></button>
+</nav>
+<div class="ap-drop" id="bell" hidden>
+<h2 tabindex="-1">Notifications</h2>
+<ul class="ap-list">
+<li>People you may know are waiting for you.</li>
+<li>You have not posted in 2 days. Your friends are wondering.</li>
+<li>A post is getting attention. Not yours.</li>
+<li>Circle misses you.</li>
+</ul>
+<p><button type="button" class="ap-link" data-hide="bell">Close</button></p>
+</div>
+<template>
+<a class="ap-logo" href="/social">circle<b>.</b></a>
+<nav aria-label="Deon Circle">
+<button type="button" class="ap-btn" data-show="bell" data-k="a1">Notifications <span class="ap-count">(1 new)</span></button>
+</nav>
+<div class="ap-drop" id="bell" hidden>
+<h2 tabindex="-1">Notifications</h2>
+<ul class="ap-list">
+<li>Mara replied to your post about the blue mug.</li>
+</ul>
+<p class="ap-muted">Only replies and messages from people show up here.</p>
+<p><button type="button" class="ap-link" data-hide="bell">Close</button></p>
+</div>
+</template>
+</header>
+
+<main id="main" tabindex="-1" class="ap-wrap">
+<h1 class="hf-vh">Deon Circle, your feed</h1>
+
+<article class="ap-post">
+<p class="ap-post__who">Mara <small>2 hours ago</small></p>
+<p>Finally found a mug that holds liquids. Mostly.</p>
+<div class="ap-pic" role="img" aria-label="A photo of a mug"></div>
+<div data-twin>
+<p data-k="a4"><button type="button" class="ap-link" data-show="talk">View all 48 comments</button></p>
+<p id="talk" class="ap-done" tabindex="-1" hidden>Comments are only available in the Circle app. <a href="#" data-say="Pretend you are in an app store now." data-into="said">Get the app</a></p>
+<template>
+<p data-k="a4"><button type="button" class="ap-link" data-show="talk">View all 2 comments</button></p>
+<ul id="talk" class="ap-list" tabindex="-1" hidden>
+<li><strong>Ilse:</strong> Mostly is doing a lot of work in that sentence.</li>
+<li><strong>Tom:</strong> Which glaze is that?</li>
+</ul>
+</template>
+</div>
+</article>
+
+<div data-twin>
+<article class="ap-post" data-k="a3">
+<p class="ap-post__who">Dee <small>recommends</small> <span class="ap-wisp">Sponsored</span></p>
+<p>I switched to Deon+ and my mornings have never been more billed. You should too!</p>
+<p><a class="ap-btn ap-btn--go" href="/plus">Try it FREE*</a></p>
+</article>
+<template>
+<article class="ap-post" data-k="a3">
+<p><span class="ap-label">Advertisement</span> Paid for by Deon Corp</p>
+<p>Deon+ membership costs $39.99 a week after a 7-day trial.</p>
+<p><a class="ap-btn" href="/plus">See Deon+</a></p>
+</article>
+</template>
+</div>
+
+<section class="ap-card" aria-labelledby="who-h" data-twin>
+<h2 id="who-h">Finish setting up your profile</h2>
+<fieldset data-k="a6">
+<legend>Who can see you</legend>
+<p class="ap-opt"><input type="checkbox" id="v1" checked><label for="v1">Show everyone when I am online.</label></p>
+<p class="ap-opt"><input type="checkbox" id="v2" checked><label for="v2">Let search engines link to my profile.</label></p>
+<p class="ap-opt"><input type="checkbox" id="v3" checked><label for="v3">Use my posts and contacts to personalise ads, here and on partner sites.</label></p>
+</fieldset>
+<p><button type="button" class="ap-btn ap-btn--go" data-say="Saved. (Nothing was stored.)" data-into="said">Looks good</button></p>
+<template>
+<h2 id="who-h">Who can see you</h2>
+<fieldset data-k="a6">
+<legend>Nothing is shared unless you tick it</legend>
+<p class="ap-opt"><input type="checkbox" id="v1"><label for="v1">Show everyone when I am online.</label></p>
+<p class="ap-opt"><input type="checkbox" id="v2"><label for="v2">Let search engines link to my profile.</label></p>
+<p class="ap-opt"><input type="checkbox" id="v3"><label for="v3">Use my posts and contacts to personalise ads, here and on partner sites.</label></p>
+</fieldset>
+<p><button type="button" class="ap-btn" data-say="Saved. (Nothing was stored.)" data-into="said">Save</button></p>
+</template>
+</section>
+
+<article class="ap-post">
+<p class="ap-post__who">Tom <small>yesterday</small></p>
+<p>Day 3 of trying to cancel a membership. Send snacks.</p>
+</article>
+
+<div class="ap-stack" data-twin>
+<div class="ap-stack" data-k="a5">
+<article class="ap-post"><p class="ap-post__who">Suggested for you</p><p>Ten mugs that changed how we think about mugs.</p></article>
+<p data-more class="ap-muted">Loading more for you…</p>
+</div>
+<template>
+<div class="ap-card" data-k="a5">
+<h2>You are all caught up</h2>
+<p>That was everything from people you follow since your last visit.</p>
+<p><button type="button" class="ap-btn" data-say="There is nothing older to show in this demo." data-into="said">Show older posts</button></p>
+</div>
+</template>
+</div>
+<p id="said" role="status" class="ap-done"></p>
+</main>
+
+<footer class="ap-foot">
+<span>Deon Circle. A product of Deon Corp, which does not exist.</span>
+<a href="/about">About this demo</a>
+<span>Log out (you would have to reach this first)</span>
+</footer>
+
+<div data-twin>
+<div class="ap-over" id="app" role="dialog" aria-labelledby="app-h" data-after="4" data-again="20" data-k="a2" hidden>
+<h2 id="app-h" tabindex="-1">Circle is better in the app</h2>
+<p>Faster, smoother, and with full access to your contacts.</p>
+<div class="ap-stack">
+<a class="ap-btn ap-btn--go ap-btn--big ap-btn--wide" href="#" data-hide="app" data-say="Pretend you are in an app store now." data-into="said">Open in app</a>
+<p class="ap-faint"><a href="#" data-hide="app">Continue in browser</a></p>
+</div>
+</div>
+<template>
+<p class="ap-foot" data-k="a2">Circle also has an app. The website does everything the app does. <a href="#" data-say="Pretend you are in an app store now." data-into="said">Get the app</a></p>
+</template>
+</div>
+</div>

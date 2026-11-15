@@ -1,0 +1,97 @@
+<!--
+title: The Deon Dispatch. All the news that fits the funnel | Deon (satire)
+description: The news site of Deon, a fake company built by a11ypract.org to demonstrate deceptive design: a cookie wall where saying no costs money, an article that stops for a sign-up, adverts dressed as headlines and a newsletter box that keeps coming back. Nothing is real.
+layout: app
+-->
+<div class="ap ap-d">
+<header class="ap-top">
+<a class="ap-logo" href="/news">The Deon Dispatch</a>
+<nav aria-label="The Deon Dispatch"><span>Business</span><span>Mugs</span><span>Opinion</span></nav>
+</header>
+
+<main id="main" tabindex="-1" class="ap-wrap">
+<div data-twin>
+<div class="ap-card" role="dialog" aria-labelledby="ck-h" id="ck" data-k="z1">
+<h2 id="ck-h" tabindex="-1">Your privacy is our business</h2>
+<p>We and 1,847 partners use cookies and tracking to show you personalised ads.</p>
+<div class="ap-stack">
+<button type="button" class="ap-btn ap-btn--go ap-btn--big ap-btn--wide" data-hide="ck" data-say="You accepted all tracking. (Nothing was stored.)" data-into="said">Accept all and read for free</button>
+<button type="button" class="ap-btn ap-btn--wide" data-say="Pretend this is a checkout page. Refusing costs $9.99 a month." data-into="said">Reject, and pay $9.99 a month</button>
+</div>
+</div>
+<template>
+<div class="ap-card" role="dialog" aria-labelledby="ck-h" id="ck" data-k="z1">
+<h2 id="ck-h" tabindex="-1">Cookies</h2>
+<p>We would like to use optional cookies for statistics and for advertising. The articles are the same whichever you choose.</p>
+<p class="ap-row"><button type="button" class="ap-btn" data-hide="ck" data-say="You rejected optional cookies. (Nothing was stored.)" data-into="said">Reject all</button> <button type="button" class="ap-btn" data-hide="ck" data-say="You accepted optional cookies. (Nothing was stored.)" data-into="said">Accept all</button></p>
+</div>
+</template>
+</div>
+
+<article class="ap-art">
+<p class="ap-muted">Business</p>
+<h1>Local company discovers customers can leave</h1>
+<p class="ap-muted">By our Retention Correspondent</p>
+<div data-twin>
+<div data-k="z2">
+<div class="ap-fade">
+<p>Executives at Deon Corp were said to be shaken on Tuesday after a customer cancelled a membership on the first attempt. The cancel page, sources say, had been left unguarded for almost an hour.</p>
+<p>&ldquo;We have always believed in choice,&rdquo; a spokesperson said, &ldquo;which is why we offer so many screens of it.&rdquo;</p>
+</div>
+<div class="ap-card">
+<h2>Create a free account to keep reading</h2>
+<p>It takes a minute. We only need your email, your phone number and your contacts.</p>
+<p><a class="ap-btn ap-btn--go ap-btn--wide" href="#" data-say="Pretend this is a sign-up form. The rest of the article is still not here." data-into="said">Continue reading</a></p>
+</div>
+</div>
+<template>
+<div data-k="z2">
+<p>Executives at Deon Corp were said to be shaken on Tuesday after a customer cancelled a membership on the first attempt. The cancel page, sources say, had been left unguarded for almost an hour.</p>
+<p>&ldquo;We have always believed in choice,&rdquo; a spokesperson said, &ldquo;which is why we offer so many screens of it.&rdquo;</p>
+<p>The customer could not be reached for comment, having left.</p>
+<p class="ap-muted">This article is free to read. Subscribers pay for the crossword.</p>
+</div>
+</template>
+</div>
+</article>
+
+<section class="ap-card" aria-labelledby="mo-h" data-twin>
+<h2 id="mo-h">More from the Dispatch</h2>
+<ul class="ap-list" data-k="z3">
+<li><a href="#">Council approves new bench</a></li>
+<li><a href="/plus">Doctors hate this one weird mug membership</a> <span class="ap-wisp">Paid post</span></li>
+<li><a href="/mug">The mug that pays for itself (it does not)</a> <span class="ap-wisp">Partner content</span></li>
+</ul>
+<template>
+<h2 id="mo-h">More from the Dispatch</h2>
+<ul class="ap-list">
+<li><a href="#">Council approves new bench</a></li>
+</ul>
+<div data-k="z3">
+<p><span class="ap-label">Advertisement</span> Paid for by Deon Corp</p>
+<ul class="ap-list">
+<li><a href="/plus">Deon+ membership</a></li>
+<li><a href="/mug">The Deon Mug</a></li>
+</ul>
+</div>
+</template>
+</section>
+<p id="said" role="status" class="ap-done"></p>
+</main>
+
+<footer class="ap-foot">
+<span>The Deon Dispatch. Published by Deon Corp, which does not exist.</span>
+<a href="/about">About this demo</a>
+</footer>
+
+<div data-twin>
+<div class="ap-over" id="nl" role="dialog" aria-labelledby="nl-h" data-after="8" data-again="15" data-k="z4" hidden>
+<h2 id="nl-h" tabindex="-1">Never miss a headline</h2>
+<p>Get the Dispatch Daily, the Dispatch Hourly and Partner Offers.</p>
+<p class="ap-row" data-k="z5"><button type="button" class="ap-btn ap-btn--go" data-hide="nl" data-say="Pretend you are subscribed to three newsletters." data-into="said">Sign me up</button> <button type="button" class="ap-link" data-hide="nl">No, I prefer not knowing things</button></p>
+</div>
+<template>
+<p class="ap-foot" data-k="z4"><span data-k="z5">There is a weekly newsletter. <a href="#" data-say="Pretend this is a sign-up page." data-into="said">Read about it</a>, or ignore this line. It will not pop up.</span></p>
+</template>
+</div>
+</div>

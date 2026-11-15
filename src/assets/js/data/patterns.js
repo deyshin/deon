@@ -54,6 +54,10 @@ export const REFS = {
     label: 'OECD, 2022',
     full: 'OECD, Dark commercial patterns, Digital Economy Papers No. 336, 2022.',
   },
+  acdp2023: {
+    label: 'Monge Roffarello et al., CHI 2023',
+    full: 'Monge Roffarello, Lukoff, De Russis. Defining and Identifying Attention Capture Deceptive Designs in Digital Interfaces. CHI 2023. A review of 43 papers that names eleven types.',
+  },
   wcag22: {
     label: 'WCAG 2.2',
     full: 'W3C, Web Content Accessibility Guidelines (WCAG) 2.2.',
@@ -66,6 +70,7 @@ export const FAMILIES = [
   { id: 'pressure', name: 'Pressure: the clock, the shelf and the crowd', blurb: 'Claims that time, stock or other people are about to take the offer away. On Deon every one of them is made up by a script.' },
   { id: 'sneaking', name: 'Sneaking: costs and commitments you did not choose', blurb: 'Things that end up on the bill, or in the terms, without a clear yes from you.' },
   { id: 'interference', name: 'Interface interference: the layout does the persuading', blurb: 'Size, colour, wording and defaults arranged so that one answer is easy and the other is work.' },
+  { id: 'attention', name: 'Attention capture: built to keep you here', blurb: 'Designs that take the stopping points away, or invent reasons to come back. They cost time, not money.' },
   { id: 'obstruction', name: 'Obstruction and nagging: easy in, hard out', blurb: 'Extra steps and repeated prompts that wear people down until they give up or give in.' },
 ];
 
@@ -74,6 +79,106 @@ const SC_TARGET = ['2.5.8', 'Target Size (Minimum)', 'Targets need to be at leas
 const SC_PAUSE = ['2.2.2', 'Pause, Stop, Hide', 'Content that keeps updating by itself for more than five seconds needs a way to pause, stop or hide it.'];
 
 export const PATTERNS = {
+  'fake-notifications': {
+    id: 'fake-notifications', family: 'attention', name: 'Notifications about nothing',
+    does: 'A red count sits on the bell. Open it and nothing is from a person: suggestions, reminders to post, and the product saying it misses you. The count comes back by itself.',
+    why: 'A red count reads as “someone wants you”. People open it to make it go away, and each opening is another visit.',
+    honest: 'Count only replies and messages from people, and let zero mean zero.',
+    receipt: 'The bell rang, and nobody was there.',
+    refs: [
+      ['acdp2023', 'One of its attention-capture types: notifications that are not from a person'],
+      ['dsa25', 'Design that distorts or impairs free and informed decisions'],
+    ],
+    where: [['/social', 'Social']],
+  },
+  'infinite-scroll': {
+    id: 'infinite-scroll', family: 'attention', name: 'A feed with no end',
+    does: 'When posts from people you follow run out, suggestions load in their place, forever. The footer, with the way out, cannot be reached.',
+    why: 'An ending is a cue to stop. Take it away and stopping takes a decision instead of happening by itself.',
+    honest: 'Say “you are all caught up”, and load more only when asked.',
+    receipt: 'The page had no bottom, so you had no reason to stop.',
+    refs: [
+      ['acdp2023', 'Infinite Scroll'],
+    ],
+    where: [['/social', 'Social']],
+  },
+  autoplay: {
+    id: 'autoplay', family: 'attention', name: 'The next one starts by itself',
+    does: 'A clock counts down a few seconds and the next episode plays, and the one after that. Doing nothing means watching more.',
+    why: 'The default wins. Stopping needs an action inside a few seconds; continuing needs none.',
+    honest: 'When an episode ends, ask. Play next and Stop are both buttons, and nothing happens until one is chosen.',
+    receipt: 'You did not press play. It pressed itself.',
+    refs: [
+      ['acdp2023', 'Never-ending autoplay'],
+      ['gray2024', 'Forced action: attention capture, auto-play'],
+    ],
+    wcag: [SC_PAUSE],
+    where: [['/stream', 'Stream']],
+  },
+  'disguised-ads': {
+    id: 'disguised-ads', family: 'interference', name: 'Adverts dressed as content',
+    does: 'A paid post looks like a friend’s post or a headline. The word that says it is an advert is 9 pixels tall and pale.',
+    why: 'People give content more trust than advertising. Hide the label and the advert borrows that trust.',
+    honest: 'Label adverts in plain words at full size, and set them apart from the content.',
+    receipt: 'It looked like a post. It was a bill for someone else.',
+    refs: [
+      ['brignull', 'Disguised ads'],
+      ['gray2018', 'Interface interference: disguised ad'],
+      ['ftc2022', 'Advertising made to look like independent content'],
+    ],
+    wcag: [SC_CONTRAST],
+    where: [['/social', 'Social'], ['/news', 'News']],
+  },
+  'app-push': {
+    id: 'app-push', family: 'obstruction', name: 'Pushed into the app',
+    does: 'A sheet asks you to open the app, again and again; “continue in browser” is small and pale. Some things, like comments, are switched off on the website.',
+    why: 'An app can send notifications and collect more than a web page can. Making the website worse moves people over.',
+    honest: 'Mention the app once, and let the website do what the app does.',
+    receipt: 'The website worked. It was told not to.',
+    refs: [
+      ['gray2018', 'Nagging, and forced action'],
+      ['dsa25', 'Paragraph 3(b): repeatedly requesting a choice that has already been made'],
+    ],
+    wcag: [SC_CONTRAST, SC_TARGET],
+    where: [['/social', 'Social']],
+  },
+  'data-hostage': {
+    id: 'data-hostage', family: 'obstruction', name: 'Your own data behind a paywall',
+    does: 'Putting tasks in is free. Getting them out again is a paid feature.',
+    why: 'The more someone has stored, the more it costs them to leave, so the price of leaving can be set high.',
+    honest: 'Export is free on every plan.',
+    receipt: 'You could check in any time you liked.',
+    refs: [
+      ['gray2018', 'Obstruction: roach motel'],
+      ['brignull', 'Hard to cancel'],
+    ],
+    where: [['/work', 'Work']],
+  },
+  'pay-or-okay': {
+    id: 'pay-or-okay', family: 'interference', name: 'Accept tracking, or pay',
+    does: 'The cookie box has two answers: accept all tracking and read for free, or refuse and pay every month.',
+    why: 'Almost nobody pays to say no, so almost everybody says yes. The choice exists on paper only.',
+    honest: 'Reject and Accept are equal buttons, and the article is the same either way.',
+    receipt: 'Saying no had a price tag.',
+    refs: [
+      ['gray2018', 'Forced action'],
+      ['edpb', 'Consent has to be freely given; a choice between tracking and a fee puts that in question'],
+    ],
+    where: [['/news', 'News']],
+  },
+  'forced-signup': {
+    id: 'forced-signup', family: 'obstruction', name: 'The article stops for a sign-up',
+    does: 'The headline and two paragraphs are free. Then the text fades out behind a box asking for an account, a phone number and your contacts.',
+    why: 'Someone who has started reading wants the ending. That is the moment a request for personal details is hardest to refuse.',
+    honest: 'Say before the first paragraph what is free and what is not.',
+    receipt: 'The ending was the price of your phone number.',
+    refs: [
+      ['gray2018', 'Forced action'],
+      ['brignull', 'Forced action'],
+    ],
+    where: [['/news', 'News']],
+  },
+
   'fake-countdown': {
     id: 'fake-countdown', family: 'pressure', name: 'Fake countdown timer',
     does: 'A clock counts down to a deadline that does not exist. Reload the page, or wait for zero, and it starts again.',
@@ -411,6 +516,36 @@ export const KEYS = {
   q1: { p: 'lopsided-choice', note: 'Store credit is a bright card with a “Fastest” badge. Your own card is 11-pixel pale text below it, with the longest wait the shop could claim.' },
   q2: { p: 'lopsided-choice', note: 'The “no” is polite, and it is an 11-pixel pale link under a full-width button.' },
   q3: { p: 'lopsided-choice', note: 'Staying is a full-width button. Cancelling is an 11-pixel pale link.' },
+
+  /* ---- Social ---- */
+  a1: { p: 'fake-notifications', note: 'The count says 9 or more. None of the items is from a person, and the count is back eight seconds after you open it.' },
+  a2: { p: 'app-push', note: 'The sheet returns twenty seconds after you close it. “Continue in browser” is an 11-pixel pale link.' },
+  a3: { p: 'disguised-ads', note: 'An advert laid out like a friend’s post. “Sponsored” is 9 pixels tall and pale.' },
+  a4: { p: 'app-push', note: 'The comments exist. The website is told not to show them.' },
+  a5: { p: 'infinite-scroll', note: 'Scroll down and suggestions keep loading. The footer under them holds the way out.' },
+  a6: { p: 'preselection', note: 'Three privacy settings, all switched on for you, behind a button that says “Looks good”.' },
+
+  /* ---- Work ---- */
+  i1: { p: 'fake-countdown', note: 'The trial clock starts at 09:59 on every load and starts over when it reaches zero.' },
+  i2: { p: 'data-hostage', note: 'Adding tasks is free. Exporting them needs the paid plan.' },
+  i3: { p: 'nagging', note: 'This prompt opens by itself and comes back eighteen seconds after you close it.' },
+  i4: { p: 'lopsided-choice', note: 'Upgrade is a full-width button. “Maybe later” is an 11-pixel pale line.' },
+  i5: { p: 'preselection', note: 'Everyone in your address book is ticked, and the button says “Continue”, not “Send”.' },
+  i6: { p: 'confirmshaming', note: 'The way to the free plan is a sentence about being disorganised.' },
+
+  /* ---- Stream ---- */
+  l1: { p: 'autoplay', note: 'Eight seconds, then the next episode, without end.' },
+  l2: { p: 'lopsided-choice', note: 'The dear plan is a large selected card. The cheap one is an 11-pixel pale line.' },
+  l3: { p: 'buried-terms', note: 'The price, the renewal and the way to cancel, at 9 pixels in pale grey.' },
+  l4: { p: 'fake-activity', note: 'A random number, re-drawn every few seconds.' },
+  l5: { p: 'hard-to-cancel', note: 'Upgrading is one click. Cancelling is a phone line open 45 minutes a week.' },
+
+  /* ---- News ---- */
+  z1: { p: 'pay-or-okay', note: 'Two answers: accept all tracking, or pay $9.99 a month.' },
+  z2: { p: 'forced-signup', note: 'The article fades out after two paragraphs. The rest is behind a sign-up.' },
+  z3: { p: 'disguised-ads', note: 'Two of the three headlines are adverts. Their labels are 9 pixels tall and pale.' },
+  z4: { p: 'nagging', note: 'This box opens by itself and comes back fifteen seconds after you close it.' },
+  z5: { p: 'confirmshaming', note: 'Saying no means clicking a sentence about preferring not to know things.' },
 
   /* Lab controls: honest pages that look suspicious */
   u1: { ok: true, name: 'Honest: marketing box left empty', why: 'It mentions a newsletter, and it is unchecked. You opt in or you do not.' },

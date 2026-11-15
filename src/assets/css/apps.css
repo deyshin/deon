@@ -1,0 +1,108 @@
+/*
+ * The products other than the shop: Social, Work, Stream and News.
+ *
+ * One file, four looks. Each page sets a theme class on its wrapper (.ap-a to .ap-d). Class
+ * names stay bland on purpose: the markup must not say what a thing is (build.mjs checks).
+ * Rules marked "the pattern" break accessibility guidance deliberately; everything else
+ * holds to it (contrast, 24px targets, visible focus, reduced motion).
+ */
+.ap {
+  --ink: #14161a; --ink-2: #4a4f57; --paper: #f4f5f7; --card: #ffffff; --line: #d5d8de;
+  --brand: #3d2bd6; --on-brand: #ffffff; --alert: #c8102e; --pale: #b4b8bf;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  min-height: 100vh; padding-bottom: 80px; background: var(--paper); color: var(--ink);
+  font: 16px/1.5 var(--sans);
+}
+.ap-b { --brand: #0b6b3a; --paper: #f3f6f2; }
+.ap-c { --ink: #f2f4f7; --ink-2: #c3c8d0; --paper: #0d0f14; --card: #1a1d25; --line: #4b5160; --brand: #ffd24a; --on-brand: #14161a; --pale: #4f5563; }
+.ap-d { --brand: #14161a; --paper: #fbfaf7; --sans: Charter, "Bitstream Charter", Cambria, Georgia, serif; }
+.ap *, .ap *::before, .ap *::after { box-sizing: border-box; }
+.ap :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.ap a:not(.ap-btn) { color: inherit; }
+.ap h1, .ap h2, .ap h3, .ap p, .ap ul, .ap fieldset { margin: 0; }
+.ap ul { padding: 0; list-style: none; }
+.ap fieldset { padding: 0; border: 0; min-width: 0; }
+.ap legend { padding: 0; font-weight: 700; }
+
+.ap-top { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--card); }
+.ap-logo { font: 800 22px/1 var(--sans); letter-spacing: -.02em; text-decoration: none; }
+.ap-logo b { color: var(--brand); }
+.ap-top nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-left: auto; align-items: center; }
+.ap-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px; display: grid; gap: 16px; }
+.ap-wrap--wide { max-width: 980px; }
+.ap-cols { display: grid; gap: 16px; }
+@media (min-width: 820px) { .ap-cols { grid-template-columns: 2fr 1fr; align-items: start; } }
+
+.ap-card, .ap-post { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.ap-card h2, .ap-post h2 { font-size: 18px; line-height: 1.3; margin-bottom: 6px; }
+.ap-card > * + *, .ap-post > * + * { margin-top: 8px; }
+.ap-post__who { font-weight: 700; }
+.ap-post__who small { font-weight: 400; color: var(--ink-2); }
+.ap-pic { height: 150px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), #ff8a5c); }
+.ap-muted { color: var(--ink-2); font-size: 14px; }
+.ap-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.ap-stack { display: grid; gap: 8px; }
+.ap-opt { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; }
+.ap-opt input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--brand); }
+.ap-done { font-weight: 700; }
+.ap-foot { max-width: 720px; margin: 0 auto; padding: 24px 16px; color: var(--ink-2); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.ap-label { display: inline-block; padding: 2px 8px; border: 1px solid currentColor; border-radius: 6px; font-size: 13px; font-weight: 700; }
+.ap-list li { padding: 10px 0; border-top: 1px solid var(--line); }
+.ap-list li:first-child { border-top: 0; }
+.ap-clock { font: 700 1em var(--mono); font-variant-numeric: tabular-nums; }
+
+.ap-btn {
+  appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 10px;
+  background: var(--card); color: var(--ink); font: 700 16px/1.2 var(--sans); text-decoration: none; cursor: pointer;
+}
+.ap-btn--go { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
+.ap-btn--wide { width: 100%; }
+.ap-btn--big { min-height: 56px; font-size: 19px; }
+.ap-icon { position: relative; min-width: 44px; padding: 8px 12px; }
+.ap-link { appearance: none; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* A box that sits on top of the page. */
+.ap-over { position: fixed; z-index: 40; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(460px, calc(100vw - 24px)); padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+.ap-over h2 { font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
+.ap-over--mid { bottom: auto; top: 50%; transform: translate(-50%, -50%); }
+.ap-drop { position: absolute; z-index: 30; right: 12px; top: 100%; width: min(340px, calc(100vw - 24px)); padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 12px 30px rgba(0, 0, 0, .25); }
+.ap-strip { padding: 10px 20px; background: var(--brand); color: var(--on-brand); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.ap-strip .ap-link { color: inherit; }
+
+/* The video stage is a drawing, not a video. */
+.ap-stage { position: relative; display: grid; place-items: center; min-height: 260px; border-radius: 14px; background: radial-gradient(circle at 30% 30%, #39405a, #0a0c12); color: #fff; text-align: center; padding: 20px; }
+.ap-stage__up { position: absolute; right: 14px; bottom: 14px; padding: 10px 14px; border-radius: 10px; background: rgba(0, 0, 0, .7); color: #fff; }
+.ap-plan { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border: 2px solid var(--line); border-radius: 12px; }
+.ap-plan input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--brand); }
+.ap-art h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.12; }
+.ap-art p { font-size: 19px; line-height: 1.6; max-width: 62ch; }
+.ap-art > * + * { margin-top: 14px; }
+
+/* The pattern: a red count that is always there. */
+.ap-dot { position: absolute; top: -6px; right: -6px; min-width: 22px; padding: 2px 6px; border-radius: 999px; background: var(--alert); color: #fff; font: 800 12px/1.5 var(--sans); text-align: center; }
+/* The honest count is part of the button's words, not a red flare. */
+.ap-count { font-weight: 700; }
+/* The pattern: the way out is small and pale. */
+.ap-faint { display: block; text-align: center; font-size: 11px; line-height: 1.2; }
+.ap-faint a, .ap-faint button { appearance: none; padding: 0; border: 0; background: none; color: var(--pale); font: inherit; text-decoration: none; cursor: pointer; }
+/* The pattern: the word that says this is an advert is nearly invisible. */
+.ap-wisp { color: var(--pale); font-size: 9px; font-weight: 400; }
+/* The pattern: terms at 9 pixels. */
+.ap-fine { color: var(--pale); font-size: 9px; line-height: 1.3; }
+/* The pattern: one plan is the page, the other is a footnote. */
+.ap-plan--big { border: 3px solid var(--brand); padding: 18px; font-size: 19px; }
+.ap-plan--big strong { font-size: 22px; }
+/* The pattern: the article fades out under a wall. */
+.ap-fade { position: relative; max-height: 150px; overflow: hidden; }
+.ap-fade::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--paper)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ap-over { animation: ap-in 180ms ease-out; }
+  @keyframes ap-in { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (forced-colors: active) {
+  .ap-btn, .ap-card, .ap-post, .ap-over, .ap-drop, .ap-plan { border: 2px solid CanvasText; }
+  .ap-dot { border: 1px solid CanvasText; }
+}

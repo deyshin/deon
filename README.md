@@ -100,6 +100,23 @@ For people who build detectors. See <https://deon.website/lab>.
 - Numbers that "jump around" come from a seeded generator, so runs repeat exactly.
 - Lab pages ignore the session's Fair mode and write nothing to the Receipt.
 
+## Products
+
+Deon Corp makes more than a mug. The ribbon at the top of every page has a product switcher:
+
+| Product | Address | What it shows |
+| --- | --- | --- |
+| Shop | `/` | The original funnel: mug, cart, checkout, Deon+, cancel, Receipt |
+| Social | `/social` | A count that is never zero, a feed with no end, adverts dressed as posts, a website that pushes you to the app, privacy settings switched on for you |
+| Work | `/work` | A trial clock that starts over, an upgrade prompt that returns, export behind a paywall, invitations ticked for you, a shaming downgrade |
+| Stream | `/stream` | Autoplay, a plan picker with a favourite, 9-pixel renewal terms, a made-up viewer count, cancelling by phone |
+| News | `/news` | Accept tracking or pay, an article that stops for a sign-up, adverts dressed as headlines, a newsletter box that returns |
+
+The four newer products are one page each (`src/pages/<name>.html`, layout `app`, styles
+`apps.css`, behaviour `assets/js/apps/run.js`). Every pattern has a fair twin and an X-ray
+card, like the shop. They do not write to the session yet, so they do not show up on the
+Receipt.
+
 ## Adding a specimen
 
 1. **Write the page** in `src/pages/lab/<name>.html`:

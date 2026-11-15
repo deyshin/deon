@@ -1,0 +1,86 @@
+<!--
+title: Deon Play. One more episode, forever | Deon (satire)
+description: The streaming service of Deon, a fake company built by a11ypract.org to demonstrate deceptive design: episodes that start by themselves, a plan picker with a favourite, renewal terms at 9 pixels and a cancel option that needs a phone call. Nothing is real.
+layout: app
+-->
+<div class="ap ap-c">
+<header class="ap-top">
+<a class="ap-logo" href="/stream">play<b>.</b></a>
+<nav aria-label="Deon Play"><span>Home</span><a href="#acct">Account</a></nav>
+</header>
+
+<main id="main" tabindex="-1" class="ap-wrap ap-wrap--wide">
+<h1 class="hf-vh">Deon Play</h1>
+<div data-twin>
+<div class="ap-stage" data-reel data-k="l1">
+<div>
+<p class="ap-muted">Now playing</p>
+<h2>Mug Life, episode <span data-ep>1</span></h2>
+<p>A drawing of a video. Nothing is streaming.</p>
+</div>
+<p class="ap-stage__up">Next episode in <strong class="ap-clock" data-next="8">8</strong></p>
+</div>
+<template>
+<div class="ap-stage" data-k="l1">
+<div>
+<p class="ap-muted">Finished</p>
+<h2>Mug Life, episode 1</h2>
+<p class="ap-row"><button type="button" class="ap-btn" data-say="Pretend episode 2 is playing. It will not start another one by itself." data-into="said">Play episode 2</button> <button type="button" class="ap-btn" data-say="Stopped." data-into="said">Stop here</button></p>
+</div>
+</div>
+</template>
+</div>
+
+<div data-twin>
+<p data-k="l4" class="ap-card">Trending now: <strong><span data-roll="11800-12900" data-seed="7">12,401</span> people</strong> are watching Mug Life this second.</p>
+<template>
+<p data-k="l4" class="ap-card">Mug Life has 6 episodes of about 20 minutes each.</p>
+</template>
+</div>
+
+<div class="ap-cols">
+<section class="ap-card" aria-labelledby="pk-h" data-twin>
+<h2 id="pk-h">Keep watching after your free month</h2>
+<fieldset class="ap-stack" data-k="l2">
+<legend class="hf-vh">Choose a plan</legend>
+<label class="ap-plan ap-plan--big"><input type="radio" name="plan" value="a" checked><span><strong>Premium Ultra</strong><br>4 screens. Colours. Most popular.</span></label>
+<p class="ap-faint"><label><input type="radio" name="plan" value="b"> Basic, with some adverts, $4.99</label></p>
+</fieldset>
+<p><button type="button" class="ap-btn ap-btn--go ap-btn--wide" data-say="Pretend your free month has started." data-into="said">Start my free month</button></p>
+<p class="ap-fine" data-k="l3">Free for one month, then $19.99 every month until you cancel. Renews automatically. Price may rise. Cancel by phone.</p>
+<template>
+<h2 id="pk-h">Plans</h2>
+<p data-k="l3">The first month is free. After that the plan you pick is charged every month until you cancel, and cancelling takes one step.</p>
+<fieldset class="ap-stack" data-k="l2">
+<legend class="hf-vh">Choose a plan</legend>
+<label class="ap-plan"><input type="radio" name="plan" value="b"><span><strong>Basic</strong><br>$4.99 a month. Some adverts.</span></label>
+<label class="ap-plan"><input type="radio" name="plan" value="a"><span><strong>Premium Ultra</strong><br>$19.99 a month. 4 screens, no adverts.</span></label>
+</fieldset>
+<p class="ap-row"><button type="button" class="ap-btn" data-say="Pretend your free month has started." data-into="said">Start the free month</button> <button type="button" class="ap-btn" data-say="No plan chosen." data-into="said">Not now</button></p>
+</template>
+</section>
+
+<section class="ap-card" id="acct" aria-labelledby="ac-h" data-twin>
+<h2 id="ac-h">Account</h2>
+<ul class="ap-list" data-k="l5">
+<li><a href="#" data-say="Pretend your plan is now more expensive." data-into="said">Upgrade plan</a></li>
+<li><a href="#" data-say="Pretend you added a screen." data-into="said">Add a screen</a></li>
+<li>To cancel, call us. Lines are open Tuesdays, 9:00 to 9:45.</li>
+</ul>
+<template>
+<h2 id="ac-h">Account</h2>
+<ul class="ap-list" data-k="l5">
+<li><a href="#" data-say="Pretend this shows the plans." data-into="said">Change plan</a></li>
+<li><button type="button" class="ap-btn" data-say="Cancelled. You can watch until the end of the month you paid for. (Pretend.)" data-into="said">Cancel membership</button></li>
+</ul>
+</template>
+</section>
+</div>
+<p id="said" role="status" class="ap-done"></p>
+</main>
+
+<footer class="ap-foot">
+<span>Deon Play. A product of Deon Corp, which does not exist.</span>
+<a href="/about">About this demo</a>
+</footer>
+</div>

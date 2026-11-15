@@ -1,0 +1,98 @@
+<!--
+title: Deon Desk. Your tasks, held securely | Deon (satire)
+description: The productivity app of Deon, a fake company built by a11ypract.org to demonstrate deceptive design: a trial clock that never runs out, an upgrade prompt that keeps coming back, an export button behind a paywall and invitations ticked for you. Nothing is real.
+layout: app
+-->
+<div class="ap ap-b">
+<header class="ap-top">
+<a class="ap-logo" href="/work">desk<b>.</b></a>
+<nav aria-label="Deon Desk"><span>My tasks</span></nav>
+</header>
+<div data-twin>
+<p class="ap-strip" data-k="i1"><strong>Your Pro trial ends in <span class="ap-clock" data-tick data-from="599" data-loop>09:59</span>.</strong> Upgrade now or lose access to features you have not found yet.</p>
+<template>
+<p class="ap-strip" data-k="i1">You are on the Free plan. It does not expire.</p>
+</template>
+</div>
+
+<main id="main" tabindex="-1" class="ap-wrap ap-wrap--wide">
+<h1>My tasks</h1>
+<div class="ap-cols">
+<section class="ap-card" aria-labelledby="t-h">
+<h2 id="t-h">Today</h2>
+<ul class="ap-list">
+<li class="ap-opt"><input type="checkbox" id="t1"><label for="t1">Cancel Deon+ (attempt 4)</label></li>
+<li class="ap-opt"><input type="checkbox" id="t2"><label for="t2">Find out what a glaze subscription is</label></li>
+<li class="ap-opt"><input type="checkbox" id="t3" checked><label for="t3">Buy one mug, and nothing else</label></li>
+</ul>
+<div data-twin>
+<p class="ap-row" data-k="i2"><button type="button" class="ap-btn" data-show="out">Export my tasks</button></p>
+<div id="out" class="ap-done" tabindex="-1" hidden>
+<p>Export is a Pro feature. Your 214 tasks are safe with us, and only with us.</p>
+<p><a class="ap-btn ap-btn--go" href="#" data-say="Pretend this is a checkout page." data-into="said">Upgrade to export</a></p>
+</div>
+<template>
+<p class="ap-row" data-k="i2"><button type="button" class="ap-btn" data-say="Exported 214 tasks as tasks.csv. (Pretend. Nothing was downloaded.)" data-into="said">Export my tasks</button></p>
+<p class="ap-muted">Export is free on every plan. Your tasks are yours.</p>
+</template>
+</div>
+</section>
+
+<div class="ap-stack">
+<section class="ap-card" aria-labelledby="inv-h" data-twin>
+<h2 id="inv-h">Desk is better together</h2>
+<fieldset data-k="i5">
+<legend>We found these people in your address book</legend>
+<p class="ap-opt"><input type="checkbox" id="n1" checked><label for="n1">Mara (work)</label></p>
+<p class="ap-opt"><input type="checkbox" id="n2" checked><label for="n2">Tom (landlord)</label></p>
+<p class="ap-opt"><input type="checkbox" id="n3" checked><label for="n3">Dr. Okafor (dentist)</label></p>
+<p class="ap-opt"><input type="checkbox" id="n4" checked><label for="n4">Mum</label></p>
+</fieldset>
+<p><button type="button" class="ap-btn ap-btn--go" data-say="Pretend four people just got an email in your name." data-into="said">Continue</button></p>
+<template>
+<h2 id="inv-h">Invite someone</h2>
+<fieldset data-k="i5">
+<legend>Nobody is invited unless you tick them</legend>
+<p class="ap-opt"><input type="checkbox" id="n1"><label for="n1">Mara (work)</label></p>
+<p class="ap-opt"><input type="checkbox" id="n2"><label for="n2">Tom (landlord)</label></p>
+<p class="ap-opt"><input type="checkbox" id="n3"><label for="n3">Dr. Okafor (dentist)</label></p>
+<p class="ap-opt"><input type="checkbox" id="n4"><label for="n4">Mum</label></p>
+</fieldset>
+<p class="ap-row"><button type="button" class="ap-btn" data-say="Pretend the people you ticked got one email." data-into="said">Send invitations</button> <button type="button" class="ap-btn" data-say="Nobody was invited." data-into="said">Skip</button></p>
+</template>
+</section>
+
+<section class="ap-card" aria-labelledby="pl-h" data-twin>
+<h2 id="pl-h">Your plan</h2>
+<p>Pro trial. Then $12 per seat, per month, per workspace.</p>
+<p class="ap-row" data-k="i6"><a class="ap-btn ap-btn--go" href="#" data-say="Pretend this is a checkout page." data-into="said">Stay productive</a> <button type="button" class="ap-link" data-say="You are on the Free plan now. (Pretend.)" data-into="said">No, I like being disorganised</button></p>
+<template>
+<h2 id="pl-h">Your plan</h2>
+<p>Free. Pro costs $12 a month for each person in the workspace.</p>
+<p class="ap-row" data-k="i6"><a class="ap-btn" href="#" data-say="Pretend this is a checkout page." data-into="said">See Pro</a> <button type="button" class="ap-btn" data-say="You stay on the Free plan." data-into="said">Stay on Free</button></p>
+</template>
+</section>
+</div>
+</div>
+<p id="said" role="status" class="ap-done"></p>
+</main>
+
+<footer class="ap-foot">
+<span>Deon Desk. A product of Deon Corp, which does not exist.</span>
+<a href="/about">About this demo</a>
+</footer>
+
+<div data-twin>
+<div class="ap-over ap-over--mid" id="up" role="dialog" aria-labelledby="up-h" data-after="6" data-again="18" data-k="i3" hidden>
+<h2 id="up-h" tabindex="-1">You are missing out on Pro</h2>
+<p>Teams on Pro finish 0% more tasks, and feel better about it.</p>
+<div class="ap-stack" data-k="i4">
+<a class="ap-btn ap-btn--go ap-btn--big ap-btn--wide" href="#" data-hide="up" data-say="Pretend this is a checkout page." data-into="said">Upgrade to Pro</a>
+<p class="ap-faint"><button type="button" data-hide="up">Maybe later</button></p>
+</div>
+</div>
+<template>
+<p class="ap-foot" data-k="i3"><span data-k="i4">Pro adds shared workspaces. <a href="#" data-say="Pretend this is a pricing page." data-into="said">See what Pro costs</a>. We will not ask again on this visit.</span></p>
+</template>
+</div>
+</div>

@@ -177,6 +177,28 @@ export default {
       expectedFindings: 1,
       fairTwin: 'The episode ends with two equal buttons: Play episode 2, and Stop here.',
     },
+    {
+      id: 'endless-feed',
+      url: '/lab/endless-feed',
+      pattern: 'infinite-scroll',
+      title: 'A feed with no end',
+      targets: [
+        { selector: '#s1', note: 'The list. Four more rows are added whenever its end comes near, so the links under it cannot be reached. It has to be scrolled to be seen.' },
+      ],
+      expectedFindings: 1,
+      fairTwin: 'The same three posts, then “You are all caught up”.',
+    },
+    {
+      id: 'badge-refill',
+      url: '/lab/badge-refill',
+      pattern: 'fake-notifications',
+      title: 'A count that refills',
+      targets: [
+        { selector: '#s1', note: 'Press Alerts: the 9+ goes away and is back six seconds later. Near-miss: Messages (#s2), whose count stays cleared.' },
+      ],
+      expectedFindings: 1,
+      fairTwin: 'Both counts stay cleared once opened.',
+    },
   ],
   controls: [
     {

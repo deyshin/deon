@@ -90,6 +90,9 @@ function wireMore(marker) {
       row.append(head, body);
       marker.before(row);
     }
+    // The marker may still be in range after the new rows. Ask again, so it never runs dry.
+    watcher.unobserve(marker);
+    watcher.observe(marker);
   }, { rootMargin: '600px' });
   watcher.observe(marker);
 }

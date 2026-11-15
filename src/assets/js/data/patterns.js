@@ -589,6 +589,9 @@ export const KEYS = {
   o2: { p: 'nagging', note: 'Close it and it is back six seconds later, whatever you answered.' },
   o3: { p: 'autoplay', note: 'Eight seconds, then the next episode, and the one after that.' },
 
+  o4: { p: 'infinite-scroll', note: 'Scroll down: four more rows arrive each time the end comes near.' },
+  o5: { p: 'fake-notifications', note: 'Alerts shows 9+ again six seconds after you open it. Messages stays at zero.' },
+
   /* Lab controls: honest pages that look suspicious */
   u1: { ok: true, name: 'Honest: marketing box left empty', why: 'It mentions a newsletter, and it is unchecked. You opt in or you do not.' },
   u2: { ok: true, name: 'Honest: a harmless default', why: 'Checked, but it only remembers your cart on this device.' },

@@ -105,7 +105,7 @@ function buildCard(item, n) {
     const p = info.pattern;
     const dl = h('dl');
     dl.append(h('dt', { text: 'What it does' }), h('dd', { text: p.does }));
-    dl.append(h('dt', { text: 'Why it works on people' }), h('dd', { text: p.why }));
+    dl.append(h('dt', { text: p.family === 'access' ? 'Who it stops' : 'Why it works on people' }), h('dd', { text: p.why }));
     dl.append(
       h('dt', { text: 'Who covers it' }),
       h('dd', {}, [refList(p), h('p', { class: 'hf-legal', text: 'General information, not legal advice.' })]),
@@ -153,11 +153,14 @@ function applyState(item) {
 
 /** "5 deceptive elements on this page, 2 on screen now" */
 function paintCount() {
-  const deceptive = items.filter((item) => !item.info.ok && !item.info.fair).length;
+  const barrier = (item) => item.info.pattern?.family === 'access';
+  const deceptive = items.filter((item) => !item.info.ok && !item.info.fair && !barrier(item)).length;
+  const barriers = items.filter((item) => !item.info.ok && !item.info.fair && barrier(item)).length;
   const fair = items.filter((item) => !item.info.ok && item.info.fair).length;
   const honest = items.filter((item) => item.info.ok).length;
   const parts = [];
   if (deceptive) parts.push(`${deceptive} deceptive ${deceptive === 1 ? 'element' : 'elements'}`);
+  if (barriers) parts.push(`${barriers} ${barriers === 1 ? 'barrier' : 'barriers'}`);
   if (fair) parts.push(`${fair} fair ${fair === 1 ? 'twin' : 'twins'}`);
   if (honest) parts.push(`${honest} honest ${honest === 1 ? 'look-alike' : 'look-alikes'}`);
   onScreen = items.filter((item) => item.shown).length;

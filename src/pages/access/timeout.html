@@ -1,0 +1,96 @@
+<!--
+title: Deon Care. A form that times out and erases your answers | Deon (satire)
+description: An accessibility demo from Deon, a fake company built by a11ypract.org: a warranty claim form that clears itself after 40 seconds, with no warning and no way to ask for more time. Fair mode shows the fix. Nothing is real.
+layout: access
+-->
+<div class="ap ap-a">
+<header class="ap-top">
+<a class="ap-logo" href="/access/timeout">Deon<b>Care</b></a>
+<nav aria-label="Deon Care"><span>Claims</span><span>Returns</span><span>Help</span></nav>
+</header>
+
+<main id="main" tabindex="-1" class="ap-wrap">
+<aside class="hf-try" aria-labelledby="try-h">
+<h2 id="try-h">Try it</h2>
+<p>This is a demo of an accessibility barrier, built broken on purpose. Start filling in the form below, and take your time. After 40 seconds, with no warning, it empties itself and you start again.</p>
+<p>Then switch on <strong>Fair mode</strong> in the bar at the top to see the fix, or <strong>X-ray</strong> to see what is wrong and which rule it breaks.</p>
+</aside>
+
+<h1>Mug warranty claim</h1>
+<p>Tell us what went wrong with your Deon Mug. It takes about two minutes.</p>
+
+<div data-twin>
+<p class="ax-lost" id="lost" tabindex="-1" hidden></p>
+<form class="ap-card ax-form" id="claim" data-limit="40" data-k="ax1">
+<fieldset>
+<legend>What happened to your mug?</legend>
+<label class="ap-opt"><input type="radio" name="what" value="chip"> It has a chip</label>
+<label class="ap-opt"><input type="radio" name="what" value="crack"> It has a crack</label>
+<label class="ap-opt"><input type="radio" name="what" value="handle"> The handle came off</label>
+<label class="ap-opt"><input type="radio" name="what" value="logo"> It says Deon on it</label>
+</fieldset>
+<fieldset>
+<legend>When did it happen?</legend>
+<label class="ap-opt"><input type="radio" name="when" value="today"> Today</label>
+<label class="ap-opt"><input type="radio" name="when" value="week"> This week</label>
+<label class="ap-opt"><input type="radio" name="when" value="before"> Before that</label>
+</fieldset>
+<fieldset>
+<legend>Which of these are true?</legend>
+<label class="ap-opt"><input type="checkbox" name="gift"> It was a gift</label>
+<label class="ap-opt"><input type="checkbox" name="pieces"> I still have the pieces</label>
+<label class="ap-opt"><input type="checkbox" name="hot"> It held hot drinks only</label>
+<label class="ap-opt"><input type="checkbox" name="sad"> I am still upset about it</label>
+</fieldset>
+<fieldset>
+<legend>What would put it right?</legend>
+<label class="ap-opt"><input type="radio" name="want" value="new"> A new mug</label>
+<label class="ap-opt"><input type="radio" name="want" value="money"> My money back</label>
+<label class="ap-opt"><input type="radio" name="want" value="sorry"> A sincere apology</label>
+</fieldset>
+<label class="ap-opt"><input type="checkbox" name="sure"> The answers above are true</label>
+<p><button type="submit" class="ap-btn ap-btn--go" data-say="Pretend your claim was sent. Nothing left this tab." data-into="said">Send claim</button></p>
+</form>
+<template>
+<form class="ap-card ax-form" id="claim" data-k="ax1">
+<p class="ax-note"><strong>No time limit.</strong> Take as long as you need. Your answers stay on this page until you send them or close the tab.</p>
+<fieldset>
+<legend>What happened to your mug?</legend>
+<label class="ap-opt"><input type="radio" name="what" value="chip"> It has a chip</label>
+<label class="ap-opt"><input type="radio" name="what" value="crack"> It has a crack</label>
+<label class="ap-opt"><input type="radio" name="what" value="handle"> The handle came off</label>
+<label class="ap-opt"><input type="radio" name="what" value="logo"> It says Deon on it</label>
+</fieldset>
+<fieldset>
+<legend>When did it happen?</legend>
+<label class="ap-opt"><input type="radio" name="when" value="today"> Today</label>
+<label class="ap-opt"><input type="radio" name="when" value="week"> This week</label>
+<label class="ap-opt"><input type="radio" name="when" value="before"> Before that</label>
+</fieldset>
+<fieldset>
+<legend>Which of these are true?</legend>
+<label class="ap-opt"><input type="checkbox" name="gift"> It was a gift</label>
+<label class="ap-opt"><input type="checkbox" name="pieces"> I still have the pieces</label>
+<label class="ap-opt"><input type="checkbox" name="hot"> It held hot drinks only</label>
+<label class="ap-opt"><input type="checkbox" name="sad"> I am still upset about it</label>
+</fieldset>
+<fieldset>
+<legend>What would put it right?</legend>
+<label class="ap-opt"><input type="radio" name="want" value="new"> A new mug</label>
+<label class="ap-opt"><input type="radio" name="want" value="money"> My money back</label>
+<label class="ap-opt"><input type="radio" name="want" value="sorry"> A sincere apology</label>
+</fieldset>
+<label class="ap-opt"><input type="checkbox" name="sure"> The answers above are true</label>
+<p><button type="submit" class="ap-btn ap-btn--go" data-say="Pretend your claim was sent. Nothing left this tab." data-into="said">Send claim</button></p>
+</form>
+</template>
+</div>
+<p id="said" role="status" class="ap-done"></p>
+</main>
+
+<footer class="ap-foot">
+<span>Deon Care. A service of Deon Corp, which does not exist.</span>
+<a href="/access">More accessibility demos</a>
+<a href="/about">About this demo</a>
+</footer>
+</div>

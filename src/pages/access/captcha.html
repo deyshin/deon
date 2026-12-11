@@ -1,0 +1,67 @@
+<!--
+title: Deon Checkout. A CAPTCHA you can't complete | Deon (satire)
+description: An accessibility demo from Deon, a fake company built by a11ypract.org: a picture puzzle that works only with eyes and a mouse, with nameless buttons, no audio and a hidden clock. Fair mode shows the fix. Nothing is real.
+layout: access
+-->
+<div class="ap ap-d">
+<header class="ap-top">
+<a class="ap-logo" href="/access/captcha">Deon<b>Checkout</b></a>
+<nav aria-label="Deon Checkout"><span>Cart</span><span>Pay</span><span>Done</span></nav>
+</header>
+
+<main id="main" tabindex="-1" class="ap-wrap">
+<aside class="hf-try" aria-labelledby="try-h">
+<h2 id="try-h">Try it</h2>
+<p>This is a demo of an accessibility barrier, built broken on purpose. Try to solve the puzzle with the keyboard only (the Tab key), or with a screen reader. Then try it with a mouse, but slowly: after 30 seconds the puzzle changes without a word.</p>
+<p>Then switch on <strong>Fair mode</strong> in the bar at the top to see the fix, or <strong>X-ray</strong> to see what is wrong and which rule it breaks.</p>
+</aside>
+
+<h1>Place your order</h1>
+<p>One Deon Mug, $0.00. Nothing is for sale.</p>
+
+<div data-twin>
+<section class="ap-card ax-check" aria-labelledby="ck-h">
+<h2 id="ck-h">Before we go on, prove you are human</h2>
+<div class="ax-puz" id="puz" data-limit="30" data-k="ax6">
+<p class="ax-puz__ask">Select every square with a <strong>handle</strong></p>
+<div class="ax-grid" data-k="ax7">
+<div class="ax-t" data-h><svg viewBox="0 0 60 60" width="60" height="60"><rect x="14" y="16" width="26" height="32" rx="4"/><path d="M40 24h6a6 6 0 0 1 0 12h-6" fill="none" stroke-width="5"/></svg></div>
+<div class="ax-t"><svg viewBox="0 0 60 60" width="60" height="60"><path d="M12 26h36l-6 20H18z"/></svg></div>
+<div class="ax-t"><svg viewBox="0 0 60 60" width="60" height="60"><rect x="18" y="14" width="24" height="34" rx="3"/></svg></div>
+<div class="ax-t" data-h><svg viewBox="0 0 60 60" width="60" height="60"><rect x="20" y="20" width="22" height="26" rx="6"/><path d="M20 26h-5a5 5 0 0 0 0 12h5" fill="none" stroke-width="4"/></svg></div>
+<div class="ax-t"><svg viewBox="0 0 60 60" width="60" height="60"><circle cx="30" cy="32" r="14"/></svg></div>
+<div class="ax-t" data-h><svg viewBox="0 0 60 60" width="60" height="60"><rect x="12" y="22" width="30" height="22" rx="3"/><path d="M42 26h4a5 5 0 0 1 0 10h-4" fill="none" stroke-width="3"/></svg></div>
+<div class="ax-t"><svg viewBox="0 0 60 60" width="60" height="60"><path d="M16 18h28v6l-4 24H20l-4-24z"/></svg></div>
+<div class="ax-t"><svg viewBox="0 0 60 60" width="60" height="60"><rect x="10" y="30" width="40" height="14" rx="7"/></svg></div>
+<div class="ax-t" data-h><svg viewBox="0 0 60 60" width="60" height="60"><rect x="22" y="12" width="20" height="36" rx="3"/><path d="M22 20h-6v14h6" fill="none" stroke-width="3"/></svg></div>
+</div>
+<div class="ax-puz__foot">
+<span class="ax-tools" data-k="ax8">
+<button type="button" class="ax-ico" data-redo><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+<button type="button" class="ax-ico" data-say="The audio puzzle is not available right now." data-into="puzsaid"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+</span>
+<button type="button" class="ap-btn ap-btn--go" data-verify>Verify</button>
+</div>
+<p class="ax-puz__said" id="puzsaid"></p>
+</div>
+</section>
+<template>
+<section class="ap-card ax-check" aria-labelledby="ck-h">
+<h2 id="ck-h">Confirm your order</h2>
+<div class="ap-stack" data-k="ax6">
+<p class="ax-note"><strong>No puzzle.</strong> We look out for automated orders in ways that do not ask anything of you.</p>
+<p>If our check is ever unsure, it will offer you a choice: a code by email, a code by text message, or a person on the phone. Any of them works, and none of them has a clock.</p>
+</div>
+<p class="ap-row" data-k="ax8"><button type="button" class="ap-btn ap-btn--go" data-say="Pretend your order was placed. Nothing left this tab." data-into="said">Place order</button> <a href="#" data-say="Pretend you are talking to a person at Deon Corp, who does not exist." data-into="said">Talk to a person instead</a></p>
+</section>
+</template>
+</div>
+<p id="said" role="status" class="ap-done"></p>
+</main>
+
+<footer class="ap-foot">
+<span>Deon Checkout. A service of Deon Corp, which does not exist.</span>
+<a href="/access">More accessibility demos</a>
+<a href="/about">About this demo</a>
+</footer>
+</div>

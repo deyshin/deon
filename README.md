@@ -19,6 +19,7 @@ Deon Corp does not exist. Nothing is for sale. Nothing you type leaves your brow
 | Fair mode | the ribbon, every page | Swaps each trick for its honest twin, in place |
 | The Receipt | `/receipt` | The debrief: what Deon took from you in this tab |
 | The Lab | `/lab` | One pattern per page, with ground truth, plus honest controls |
+| The accessibility wing | `/access` | Three accessibility barriers, broken on purpose, each with a fixed version in Fair mode. Not in the Lab |
 | About | `/about` | The promises, the taxonomy, the sources, notes for studies |
 
 ## Guardrails
@@ -116,6 +117,22 @@ The four newer products are one page each (`src/pages/<name>.html`, layout `app`
 `apps.css`, behaviour `assets/js/apps/run.js`). Every pattern has a fair twin and an X-ray
 card, like the shop. They do not write to the session yet, so they do not show up on the
 Receipt.
+
+## The accessibility wing
+
+Not every barrier is a trick. `/access` holds three that stop people all the same:
+
+| Page | What it shows | WCAG 2.2 |
+| --- | --- | --- |
+| `/access/timeout` | A claim form that empties itself after 40 seconds, with no warning | 2.2.1 |
+| `/access/zoom` | A fixed-width page, a note cut off when the window is short, bars that cover the page | 1.4.4, 1.4.10, 2.4.11 |
+| `/access/captcha` | A picture puzzle for eyes and a mouse only, nameless buttons, a hidden clock | 1.1.1, 2.1.1, 2.2.1, 4.1.2 |
+
+They use layout `access` (styles `access.css`, behaviour `assets/js/access/run.js`), with fair
+twins and X-ray cards like the products. Their patterns are in the `access` family of
+`patterns.js`, with WCAG as the only source. They are **not** in the Lab or
+`/lab/manifest.json`: the Lab is a blind test for deceptive patterns (Cepti's Deon Bench reads
+it), and these are accessibility barriers. a11ypract.org links to them from its home page.
 
 ## Adding a specimen
 

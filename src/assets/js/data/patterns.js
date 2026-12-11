@@ -72,11 +72,19 @@ export const FAMILIES = [
   { id: 'interference', name: 'Interface interference: the layout does the persuading', blurb: 'Size, colour, wording and defaults arranged so that one answer is easy and the other is work.' },
   { id: 'attention', name: 'Attention capture: built to keep you here', blurb: 'Designs that take the stopping points away, or invent reasons to come back. They cost time, not money.' },
   { id: 'obstruction', name: 'Obstruction and nagging: easy in, hard out', blurb: 'Extra steps and repeated prompts that wear people down until they give up or give in.' },
+  { id: 'access', name: 'Barriers: the task cannot be finished', blurb: 'Not tricks, but they cost people the same way. Each one stops someone with a particular tool or way of working from finishing the job. They live in the accessibility wing, at /access, and break WCAG on purpose.' },
 ];
 
 const SC_CONTRAST = ['1.4.3', 'Contrast (Minimum)', 'Text needs a contrast ratio of at least 4.5 to 1 against its background. The pale text here does not reach it.'];
 const SC_TARGET = ['2.5.8', 'Target Size (Minimum)', 'Targets need to be at least 24 by 24 CSS pixels, with some exceptions. A tiny stand-alone link can fail this.'];
 const SC_PAUSE = ['2.2.2', 'Pause, Stop, Hide', 'Content that keeps updating by itself for more than five seconds needs a way to pause, stop or hide it.'];
+const SC_TIMING = ['2.2.1', 'Timing Adjustable', 'A time limit needs a way to turn it off, adjust it, or extend it with a warning before it runs out, unless the limit is essential.'];
+const SC_RESIZE = ['1.4.4', 'Resize Text', 'Text needs to grow to 200% without losing content or function.'];
+const SC_REFLOW = ['1.4.10', 'Reflow', 'Content needs to fit a width of 320 CSS pixels, which is a 1280-pixel window at 400% zoom, without scrolling in two directions.'];
+const SC_OBSCURED = ['2.4.11', 'Focus Not Obscured (Minimum)', 'When something has keyboard focus, content the page put there must not hide it completely.'];
+const SC_NONTEXT = ['1.1.1', 'Non-text Content', 'A CAPTCHA needs a text alternative that says what it is, and another version that uses a different sense, such as hearing.'];
+const SC_KEYBOARD = ['2.1.1', 'Keyboard', 'Everything needs to work from a keyboard.'];
+const SC_NAME = ['4.1.2', 'Name, Role, Value', 'Every control needs a name and a role that assistive technology can read.'];
 
 export const PATTERNS = {
   'fake-notifications': {
@@ -504,6 +512,78 @@ export const PATTERNS = {
     ],
     where: [['/', 'every shop page (Dee)']],
   },
+
+  /* The accessibility wing: barriers, not tricks. Their only source is WCAG 2.2. */
+  'time-limit': {
+    id: 'time-limit', family: 'access', name: 'A clock you cannot see',
+    does: 'The page gives you a fixed number of seconds and does not say so. When they run out, it starts over and your answers are gone. There is no warning and no way to ask for more time.',
+    why: 'People read, think and type at different speeds. Someone using a screen reader, a switch or voice control, someone reading in a second language, or someone who was interrupted needs longer, and loses everything.',
+    honest: 'Do not set a limit unless the task truly needs one. If it does, say how long, warn before it runs out, let people extend it with one press, and keep their answers.',
+    receipt: 'The form forgot you before you finished.',
+    refs: [],
+    wcag: [SC_TIMING],
+    where: [['/access/timeout', 'the form that forgets'], ['/access/captcha', 'the puzzle']],
+  },
+  'no-reflow': {
+    id: 'no-reflow', family: 'access', name: 'A page that will not fit the window',
+    does: 'The layout has a fixed width in pixels. Zoom in, or open it on a phone, and every line runs off the side, so reading means scrolling left and right as well as down.',
+    why: 'People who zoom to read see only a slice of each line. Keeping their place while scrolling in two directions is slow and tiring, and things off to the side are easy to miss.',
+    honest: 'Let the layout get narrower. Columns stack, and text wraps to the width of the window, down to 320 CSS pixels.',
+    receipt: 'You zoomed in, and the page ran off the side.',
+    refs: [],
+    wcag: [SC_REFLOW],
+    where: [['/access/zoom', 'Deon Delivery']],
+  },
+  'clipped-text': {
+    id: 'clipped-text', family: 'access', name: 'Words cut off when they grow',
+    does: 'A box has a fixed height and hides whatever does not fit. Make the text bigger, or the window shorter, and the end of the message disappears, often the part that matters.',
+    why: 'People who enlarge text or zoom in get a shorter message than everyone else, and nothing tells them something is missing.',
+    honest: 'Let boxes grow with their words. A height can be a minimum, never a maximum that hides text.',
+    receipt: 'The page kept the most important sentence from you.',
+    refs: [],
+    wcag: [SC_RESIZE, SC_REFLOW],
+    where: [['/access/zoom', 'Deon Delivery']],
+  },
+  'covering-bars': {
+    id: 'covering-bars', family: 'access', name: 'Bars that cover the page',
+    does: 'A tall header stays at the top and a banner stays at the bottom, with no way to close it. At normal size they are a nuisance. Zoomed in, they take most of the screen and hide the button you are on.',
+    why: 'The bars do not shrink when people zoom, the window does. Someone using a keyboard can end up on a button they cannot see.',
+    honest: 'Let headers scroll away when the window is short, put banners in the page instead of on top of it, and let people close them.',
+    receipt: 'The page was there. The bars were in front of it.',
+    refs: [],
+    wcag: [SC_OBSCURED, SC_REFLOW],
+    where: [['/access/zoom', 'Deon Delivery']],
+  },
+  'one-sense-test': {
+    id: 'one-sense-test', family: 'access', name: 'A test only some eyes can pass',
+    does: 'To go on, you pick pictures in a grid. There is no text alternative, the audio button does not work, and there is no other way through.',
+    why: 'People who use a screen reader, and people who cannot make out small pictures, have no way to pass. The task stops there.',
+    honest: 'Check for automated traffic without asking people to do anything. If a check is needed, offer more than one kind, such as a code by email or text message, or a person to talk to.',
+    receipt: 'You had to prove you were human, in a way only some humans can.',
+    refs: [],
+    wcag: [SC_NONTEXT],
+    where: [['/access/captcha', 'Deon Checkout']],
+  },
+  'mouse-only': {
+    id: 'mouse-only', family: 'access', name: 'Works with a mouse only',
+    does: 'The squares react to a click and nothing else. The Tab key skips them, and a screen reader does not know they are there.',
+    why: 'People who use a keyboard, a switch, voice control or a screen reader instead of a mouse cannot press them.',
+    honest: 'Use real buttons or checkboxes, with names. They work with every kind of input for free.',
+    receipt: 'It worked for one hand on one kind of mouse.',
+    refs: [],
+    wcag: [SC_KEYBOARD, SC_NAME],
+    where: [['/access/captcha', 'Deon Checkout']],
+  },
+  'nameless-button': {
+    id: 'nameless-button', family: 'access', name: 'A button with no name',
+    does: 'The buttons are only drawings: arrows and a speaker. A screen reader says “button”, and nothing else.',
+    why: 'People who use a screen reader or voice control have to guess what each one does, or cannot find the one they need.',
+    honest: 'Give every button a name in words. A visible label is best; a hidden one is the least it needs.',
+    receipt: 'The button was there. Its name was not.',
+    refs: [],
+    wcag: [SC_NAME],
+    where: [['/access/captcha', 'Deon Checkout']],
+  },
 };
 
 /**
@@ -657,4 +737,14 @@ export const KEYS = {
   h8: { p: 'fake-reviews', note: 'A rating and a review count with nothing behind them. “Verified” means verified by Deon Corp.' },
   c5: { p: 'drip-pricing', note: 'A subtotal. Shipping and three fees are left for “the very end”, and this one line is the only warning.' },
   d2: { p: 'hard-to-cancel', note: 'On every shop page the way to cancel is called “Membership settings” and is the smallest, palest text in the footer.' },
+
+  /* The accessibility wing (src/pages/access). Not in the Lab manifest. */
+  ax1: { p: 'time-limit', note: 'Forty seconds after the page opens, the form empties itself and starts the clock again. Nothing on the page mentions a limit.' },
+  ax2: { p: 'no-reflow', note: 'The page is 1,040 pixels wide, whatever the window. Zoom to 200% or open it on a phone and it runs off the side.' },
+  ax3: { p: 'clipped-text', note: 'Its height is a share of the window. Zoom in and the last sentence, the one about losing your order, is cut off.' },
+  ax4: { p: 'covering-bars', note: 'A 96-pixel header that stays on screen. Zoomed in, it takes a large share of the window.' },
+  ax5: { p: 'covering-bars', note: 'A banner fixed to the bottom of the window with no close button. Zoomed in, it covers the button you tab to.' },
+  ax6: { p: 'one-sense-test', note: 'Nine pictures with no text alternative. The audio button says audio is not available. It also starts over every 30 seconds, without a warning.' },
+  ax7: { p: 'mouse-only', note: 'Plain boxes that react to a click. The Tab key skips them and a screen reader does not see them.' },
+  ax8: { p: 'nameless-button', note: 'Two buttons that are only drawings, a new-puzzle arrow and a speaker. A screen reader calls each one “button”.' },
 };

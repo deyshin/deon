@@ -1,0 +1,86 @@
+<!--
+title: Deon Delivery. A page that breaks when you zoom in | Deon (satire)
+description: An accessibility demo from Deon, a fake company built by a11ypract.org: a delivery page with a fixed width, text boxes that cut words off, and bars that cover the page when you zoom in or enlarge text. Fair mode shows the fix. Nothing is real.
+layout: access
+-->
+<div class="ap ap-b ax-zoomable" id="stage">
+<div class="ax-host" data-twin>
+<header class="ap-top ax-stuck" data-k="ax4">
+<a class="ap-logo" href="/access/zoom">Deon<b>Delivery</b></a>
+<nav aria-label="Deon Delivery"><span>Track</span><span>Returns</span><span>Help</span></nav>
+</header>
+<template>
+<header class="ap-top" data-k="ax4">
+<a class="ap-logo" href="/access/zoom">Deon<b>Delivery</b></a>
+<nav aria-label="Deon Delivery"><span>Track</span><span>Returns</span><span>Help</span></nav>
+</header>
+</template>
+</div>
+
+<main id="main" tabindex="-1" class="ap-wrap ax-zwrap">
+<aside class="hf-try" aria-labelledby="try-h">
+<h2 id="try-h">Try it</h2>
+<p>This is a demo of an accessibility barrier, built broken on purpose. Zoom in to 200% or more: press Control and the plus key a few times, or Command and plus on a Mac. Then try to read the whole delivery note and reach the button under it.</p>
+<p class="hf-try__row"><button type="button" class="hf-btn hf-btn--small" id="hf-zoom" aria-pressed="false">Show this demo at 200%</button> <span>if you would rather not zoom the whole browser.</span></p>
+<p>Then switch on <strong>Fair mode</strong> in the bar at the top to see the fix, or <strong>X-ray</strong> to see what is wrong and which rule it breaks.</p>
+</aside>
+
+<div data-twin>
+<div class="ax-fixed" data-k="ax2">
+<h1>Where is my mug?</h1>
+<div class="ax-cols">
+<section class="ap-card ax-main" aria-labelledby="dl-h">
+<h2 id="dl-h">Delivery</h2>
+<div class="ax-box" data-k="ax3">
+<p><strong>Arriving Thursday, between 9 am and 1 pm.</strong> Someone needs to be home to sign for it. If nobody is home, the mug goes back to our warehouse and the order is cancelled without a refund.</p>
+</div>
+<p><button type="button" class="ap-btn ap-btn--go" data-say="Pretend a calendar opened. You picked Saturday." data-into="said">Change delivery day</button></p>
+</section>
+<section class="ap-card ax-side" aria-labelledby="or-h">
+<h2 id="or-h">Your order</h2>
+<p>One Deon Mug, 11 fl oz, in Morning Grey.</p>
+<p class="ap-muted">Order DN-0000. Paid with nothing, because nothing is for sale.</p>
+</section>
+</div>
+</div>
+<template>
+<div data-k="ax2">
+<h1>Where is my mug?</h1>
+<div class="ax-flow">
+<section class="ap-card" aria-labelledby="dl-h">
+<h2 id="dl-h">Delivery</h2>
+<div data-k="ax3">
+<p><strong>Arriving Thursday, between 9 am and 1 pm.</strong> Someone needs to be home to sign for it. If nobody is home, the mug goes back to our warehouse and the order is cancelled without a refund.</p>
+</div>
+<p><button type="button" class="ap-btn ap-btn--go" data-say="Pretend a calendar opened. You picked Saturday." data-into="said">Change delivery day</button></p>
+</section>
+<section class="ap-card" aria-labelledby="or-h">
+<h2 id="or-h">Your order</h2>
+<p>One Deon Mug, 11 fl oz, in Morning Grey.</p>
+<p class="ap-muted">Order DN-0000. Paid with nothing, because nothing is for sale.</p>
+</section>
+</div>
+</div>
+</template>
+</div>
+<p id="said" role="status" class="ap-done"></p>
+</main>
+
+<div data-twin>
+<div class="ax-bar" data-k="ax5">
+<p><strong>Live tracking is in the app.</strong> Watch your mug move, one dot at a time.</p>
+<p><a class="ap-btn" href="#" data-say="Pretend the app store opened." data-into="said">Get the app</a></p>
+</div>
+<template>
+<div class="ap-wrap ax-zwrap" data-k="ax5">
+<p class="ap-card">There is also an app with live tracking. <a href="#" data-say="Pretend the app store opened." data-into="said">Read about the app</a>. This page shows the same delivery details.</p>
+</div>
+</template>
+</div>
+
+<footer class="ap-foot ax-foot">
+<span>Deon Delivery. A service of Deon Corp, which does not exist.</span>
+<a href="/access">More accessibility demos</a>
+<a href="/about">About this demo</a>
+</footer>
+</div>
